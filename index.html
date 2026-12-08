@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rumbo a Oficial</title>
+<meta name="theme-color" content="#0B4EA2">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>/* ===== Apuntes ===== */
+:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface-2:#EEF0F3;--ink:#15181C;--ink-2:#4F5862;--ink-3:#7D858E;--rule:#E1E4E8;--brand:#0B4EA2;--brand-soft:#E7EEF8;--ok:#1B7A45;--ok-soft:#E5F3EA;--warn:#9A6700;--warn-soft:#FFF5DB;--bad:#C8102E;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+.ap-cab{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px 30px 22px;margin-bottom:22px}
+.ap-miga{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.ap-cab h1{font-size:30px;line-height:1.2;margin:8px 0 14px;font-weight:700;letter-spacing:-.01em}
+.ap-meta{display:flex;flex-wrap:wrap;gap:8px}
+.ap-chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.ap-chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-link{color:var(--brand);background:var(--brand-soft);text-decoration:none;font-weight:600}
+.ap-link:hover{text-decoration:underline}
+.ap-ver{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.ap-cuerpo{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+.ap-toc{position:sticky;top:76px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 10px 14px}
+.ap-toc-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px}
+.ap-toc ol{list-style:none;margin:0;padding:0}
+.ap-toc a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:14.5px;line-height:1.35}
+.ap-toc-n{flex:none;width:20px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ap-toc-t{flex:1}
+.ap-toc-ok{flex:none;width:18px;height:18px;display:none;color:var(--ok)}
+.ap-toc-ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ap-toc a.hecha .ap-toc-ok{display:block}
+.ap-toc a.hecha .ap-toc-n{color:var(--ok)}
+.ap-toc a:hover{background:var(--surface-2);color:var(--ink)}
+.ap-toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.ap-toc a.on .ap-toc-n{color:var(--brand)}
+.ap-texto{min-width:0}
+.ap-sec{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px 30px 14px;margin-bottom:18px;scroll-margin-top:76px}
+.ap-sec h2{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.25;margin:0 0 16px;font-weight:700}
+.ap-n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;font-size:15px}
+.ap-sec h3{font-size:17.5px;margin:22px 0 8px;color:var(--brand)}
+.ap-sec p{margin:0 0 14px}
+.ap-sec b{font-weight:700;color:#0A2E5C}
+.ap-ul{margin:0 0 16px;padding-left:0;list-style:none}
+.ap-ul li{position:relative;padding-left:20px;margin-bottom:8px}
+.ap-ul li::before{content:'';position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.ap-call{border-radius:10px;padding:14px 18px 4px;margin:6px 0 18px;border-left:4px solid}
+.ap-call-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.ap-call-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-call p{margin-bottom:10px}
+.ap-ojo{background:var(--warn-soft);border-color:#E3A008}.ap-ojo .ap-call-h{color:var(--warn)}
+.ap-nota{background:var(--surface-2);border-color:var(--ink-3)}.ap-nota .ap-call-h{color:var(--ink-2)}
+.ap-def{background:var(--ok-soft);border-color:var(--ok)}.ap-def .ap-call-h{color:var(--ok);text-transform:none;letter-spacing:0;font-size:15px}
+.ap-arts{margin:0 0 16px}
+.ap-arts>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--rule)}
+.ap-arts>div:first-child{border-top:0;padding-top:2px}
+.ap-arts dt{font-weight:700;color:var(--brand);font-size:15px;padding-top:1px}
+.ap-arts dd{margin:0}
+.ap-tabla-w{overflow-x:auto;margin:4px 0 18px;border:1px solid var(--rule);border-radius:10px}
+.ap-tabla{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+.ap-tabla th{background:var(--brand);color:#fff;text-align:left;font-weight:600;padding:10px 14px;font-size:14.5px}
+.ap-tabla td{padding:10px 14px;border-top:1px solid var(--rule);vertical-align:top}
+.ap-tabla tr:nth-child(even) td{background:#FAFBFC}
+.ap-tabla td+td,.ap-tabla th+th{border-left:1px solid var(--rule)}
+.ap-fig{margin:6px 0 20px}
+.ap-fig figcaption{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.ap-esq{display:grid;gap:10px}
+.ap-esq.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ap-esq.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ap-nodo{background:var(--brand-soft);border:1px solid #CFDDF1;border-radius:10px;padding:12px 14px}
+.ap-nodo-h{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}
+.ap-nodo-h b{color:var(--brand)!important;font-size:15px}
+.ap-nodo-h span{font-weight:700;font-size:15.5px;line-height:1.3}
+.ap-nodo p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.ap-esq-filas .ap-nodo{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+.ap-esq-filas .ap-nodo-h{margin:0}
+.ap-compara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.ap-compara>div:not(.ap-vs){border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.ap-compara>div:first-child{border-top:4px solid var(--brand)}
+.ap-compara>div:last-child{border-top:4px solid var(--ok)}
+.ap-compara h4{margin:0 0 6px;font-size:16px}
+.ap-compara p{margin:0;font-size:15.5px}
+.ap-vs{align-self:center;font-size:13px;font-weight:700;color:var(--ink-3);text-transform:uppercase}
+.ap-cadena{list-style:none;margin:0;padding:0;counter-reset:c}
+.ap-cadena li{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--brand-soft);border:1px solid #CFDDF1;border-radius:10px;padding:12px 16px;margin-bottom:22px}
+.ap-cadena li:last-child{margin-bottom:0}
+.ap-cadena li:not(:last-child)::after{content:'';position:absolute;left:50%;bottom:-19px;width:2px;height:16px;background:var(--brand);transform:translateX(-50%)}
+.ap-cadena strong{color:var(--brand);font-size:16px}
+.ap-cadena span{font-size:15px;color:var(--ink-2)}
+.ap-clave{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:4px 0 18px}
+.ap-clave>div{display:flex;flex-direction:column;gap:2px;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.ap-clave b{font-size:18px;color:var(--brand)!important}
+.ap-clave span{font-size:14.5px;color:var(--ink-2);line-height:1.4}
+/* barra fija */
+.ap-barra{position:sticky;top:0;z-index:20;margin:0 -20px 18px;padding:0 20px;background:rgba(243,244,246,.92);backdrop-filter:blur(8px)}
+.ap-barra-in{display:flex;align-items:center;gap:14px;height:58px}
+.ap-barra-t{font-weight:700;font-size:16px}
+.ap-prog-t{font-size:14px;color:var(--ink-2);margin-right:auto}
+.ap-prog-n{color:var(--ok)}
+.ap-repaso{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+.ap-repaso svg,.ap-hecho svg,.ap-vf-h svg,.ap-flip-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-repaso[aria-pressed="true"]{background:var(--brand);color:#fff}
+.ap-lectura{height:3px;background:var(--rule)}.ap-lectura i{display:block;height:100%;width:0;background:var(--brand);transition:width .1s linear}
+.ap-ayuda{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--brand-soft);font-size:15px;color:#22344F;line-height:1.5}
+.ap-ayuda b{color:var(--brand)}
+/* modo repaso: tapar negritas */
+.ap.repaso .ap-texto b{background:#2B3A4E;color:transparent!important;border-radius:4px;cursor:pointer;transition:background .2s,color .2s;-webkit-user-select:none;user-select:none}
+.ap.repaso .ap-texto b:hover{background:#3D5572}
+.ap.repaso .ap-texto b.vis{background:#FFF1B8;color:#0A2E5C!important}
+.ap.repaso .ap-tabla th b,.ap.repaso .ap-nodo-h b,.ap.repaso .ap-clave b,.ap.repaso .ap-cla b{background:none;color:inherit!important;cursor:default}
+/* estudiado */
+.ap-sec-pie{display:flex;justify-content:flex-end;border-top:1px solid var(--rule);margin:18px -30px 0;padding:12px 30px 0}
+.ap-hecho{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink-2);cursor:pointer;margin-bottom:2px}
+.ap-hecho:hover{border-color:var(--ok);color:var(--ok)}
+.ap-sec.hecha .ap-hecho{background:var(--ok);border-color:var(--ok);color:#fff}
+.ap-sec.hecha .ap-n{background:var(--ok)}
+/* iconos en esquemas y aparición */
+.ap-nodo{position:relative;transition:transform .2s,box-shadow .2s}
+.ap-nodo:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,78,162,.12)}
+.ap-nodo-i{width:38px;height:38px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;margin-bottom:10px}
+.ap-nodo-i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+ .rv.in{opacity:1;transform:none}
+ .rv .ap-nodo,.rv .ap-cadena li{opacity:0;transform:translateY(10px);transition:opacity .45s ease calc(var(--i)*90ms),transform .45s ease calc(var(--i)*90ms)}
+ .rv.in .ap-nodo,.rv.in .ap-cadena li{opacity:1;transform:none}
+}
+/* infografía */
+.ap-info{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.ap-svg{width:100%;height:auto;display:block;border-radius:8px}
+.ap-svg .t-b{font:700 15px 'Source Sans 3',sans-serif}.ap-svg .t-s{font:600 14px 'Source Sans 3',sans-serif}.ap-svg .t-xs{font:600 12.5px 'Source Sans 3',sans-serif}
+.ap-pie{font-size:14.5px;color:var(--ink-2);margin:10px 0 0!important}
+/* tarjetas que giran */
+.ap-flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:4px 0 18px}
+.ap-flip{font:inherit;border:0;padding:0;background:none;cursor:pointer;perspective:900px;min-height:150px;text-align:left}
+.ap-flip-in{position:relative;display:block;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.ap-flip.gir .ap-flip-in{transform:rotateY(180deg)}
+.ap-flip-a,.ap-flip-z{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 16px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ap-flip-a{background:var(--brand);color:#fff;font-size:20px;font-weight:700}
+.ap-flip-a i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:13px;font-weight:600;opacity:.8}
+.ap-flip-z{background:var(--surface);border:1.5px solid var(--brand);color:var(--ink);font-size:15.5px;line-height:1.4;transform:rotateY(180deg)}
+/* clasificador */
+.ap-cla{border:1.5px solid #CFDDF1;border-radius:12px;background:#FAFCFF;padding:16px 18px 14px;margin:6px 0 20px}
+.ap-cla-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.ap-cla-k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.ap-cla h4{margin:2px 0 0;font-size:17px}
+.ap-cla-score{flex:none;font-size:15px;color:var(--ink-2);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.ap-cla-score b{color:var(--ok);font-size:17px}
+.ap-cla ul{list-style:none;margin:0 0 12px;padding:0}
+.ap-cla li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--rule);margin-bottom:6px;transition:background .2s,border-color .2s}
+.ap-cla-t{font-size:15.5px;line-height:1.35}
+.ap-cla-bs{flex:none;display:flex;gap:6px}
+.ap-cla-bs button,.ap-vf-bs button,.ap-mini{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.ap-cla-bs button:hover,.ap-vf-bs button:hover{border-color:var(--brand);color:var(--brand)}
+.ap-cla li.resp button{cursor:default}
+.ap-cla li.bien{background:var(--ok-soft);border-color:#A8D5B9}
+.ap-cla li.mal{background:#FBE9EC;border-color:#EDB4BF}
+.ap-cla li button.correcta{background:var(--ok);border-color:var(--ok);color:#fff}
+.ap-cla li.mal button.elegida{background:var(--bad);border-color:var(--bad);color:#fff}
+.ap-cla.fin .ap-cla-score{border-color:var(--ok)}
+/* verdadero / falso */
+.ap-vf{border-radius:12px;background:var(--surface-2);padding:14px 18px 6px;margin:6px 0 10px}
+.ap-vf-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.ap-vf-q{padding:10px 0;border-top:1px solid var(--rule)}
+.ap-vf-q:first-of-type{border-top:0}
+.ap-vf-q>p:first-child{margin:0 0 8px}
+.ap-vf-bs{display:flex;gap:8px}
+.ap-vf-e{display:none;margin:10px 0 4px!important;font-size:15px;padding:8px 12px;border-radius:8px}
+.ap-vf-q.resp .ap-vf-e{display:block}
+.ap-vf-q.bien .ap-vf-e{background:var(--ok-soft)}
+.ap-vf-q.mal .ap-vf-e{background:#FBE9EC}
+.ap-vf-q.bien .ap-vf-e::before{content:'Correcto. ';font-weight:700;color:var(--ok)}
+.ap-vf-q.mal .ap-vf-e::before{content:'No. ';font-weight:700;color:var(--bad)}
+.ap-vf-q.resp button{cursor:default}
+.ap-vf-q.bien button.elegida{background:var(--ok);border-color:var(--ok);color:#fff}
+.ap-vf-q.mal button.elegida{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:860px){
+  .ap-barra{margin:0 -12px 14px;padding:0 12px}
+  .ap-barra-t{display:none}
+  .ap-sec-pie{margin:18px -18px 0;padding:12px 18px 0}
+  .ap-cla li{flex-direction:column;align-items:stretch}
+  .ap-cla-bs{flex-wrap:wrap}
+  .ap-cla-bs button{flex:1}
+  body{font-size:16.5px}
+  .ap{padding:14px 12px 60px}
+  .ap-cab{padding:20px 18px}
+  .ap-cab h1{font-size:24px}
+  .ap-cuerpo{grid-template-columns:1fr}
+  .ap-toc{position:static}
+  .ap-sec{padding:20px 18px 8px}
+  .ap-esq.c3,.ap-esq.c2{grid-template-columns:1fr}
+  .ap-esq-filas .ap-nodo{grid-template-columns:1fr;gap:4px}
+  .ap-compara{grid-template-columns:1fr}
+  .ap-vs{justify-self:center}
+  .ap-arts>div{grid-template-columns:1fr;gap:2px}
+}
+/* índice y enlace de vuelta */
+.ap-volver{display:block;max-width:1120px;margin:16px auto -12px;padding:0 20px;color:var(--brand);font-weight:600;text-decoration:none;font-size:15px}
+.ix-t{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 24px 10px;margin-bottom:12px}
+.ix-th{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ix-th h2{font-size:18px;margin:0;flex:1}
+.ix-c{font-size:14px;color:var(--ink-3)}
+.ix-t ul{list-style:none;margin:0;padding:0}
+.ix-t li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.35}
+.ix-t li em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;align-self:flex-start}
+.ix-t li.si a{color:var(--brand);font-weight:600;text-decoration:none}.ix-t li.si a:hover{text-decoration:underline}
+.ix-t li.si em{background:var(--ok-soft);color:var(--ok)}
+.ix-t li.no{color:var(--ink-2)}.ix-t li.no em{background:var(--surface-2);color:var(--ink-3)}
+.ix-t li.falta{color:var(--ink-3)}.ix-t li.falta em{background:var(--warn-soft);color:var(--warn)}
+.ix-partes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ix-partes a{font-size:13.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:2px 10px;border-radius:999px;text-decoration:none}
+.ix-t li.curso em{background:var(--brand-soft);color:var(--brand)}
+
+/* ===== Rumbo a Oficial · estructura de la app =====
+   VOICE: herramienta de estudio seria, clara y tranquila; nada de adornos.
+   IDEA: un cuaderno de preparación con su hoja de ruta: 31 temas que se van completando.
+   PICTURE: el anillo de progreso y la rejilla de temas, que se rellenan al estudiar.
+   COLOUR and TYPE: azul institucional #0B4EA2 sobre blanco y gris claro; Source Sans 3.
+   LAYOUT: barra superior fija, contenido a 1120 px; en móvil, barra inferior de pestañas. */
+:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface-2:#EEF0F3;--ink:#15181C;--ink-2:#4F5862;--ink-3:#7D858E;--rule:#E1E4E8;--brand:#0B4EA2;--brand-2:#083A7A;--brand-soft:#E7EEF8;--ok:#1B7A45;--ok-soft:#E5F3EA;--warn:#9A6700;--warn-soft:#FFF5DB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #7FA6DC;outline-offset:2px}
+
+/* Barra superior */
+.top{position:sticky;top:0;z-index:40;background:var(--brand);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{max-width:1160px;margin:0 auto;height:60px;display:flex;align-items:center;gap:18px;padding:0 20px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-right:auto}
+.marca svg{width:30px;height:30px}
+.marca small{display:block;font-weight:400;font-size:12px;opacity:.8;letter-spacing:0;margin-top:-4px}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;color:#DCE7F7;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:8px}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.on{background:#fff;color:var(--brand)}
+.nav a .pr{font-size:11px;font-weight:700;background:rgba(255,255,255,.18);padding:1px 7px;border-radius:999px}
+.nav a.on .pr{background:var(--brand-soft)}
+
+/* Vistas */
+.vista{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
+.h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.sub{color:var(--ink-2);margin:0 0 22px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px 24px}
+.miga{font-size:14px;font-weight:600;color:var(--ink-3);margin-bottom:6px}
+.miga a{text-decoration:none}
+.miga a:hover{text-decoration:underline}
+
+/* Inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-bottom:22px}
+.hero-txt{background:var(--brand);color:#fff;border-radius:16px;padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden}
+.hero-txt::after{content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.06)}
+.hero-txt h1{font-size:clamp(30px,4.2vw,44px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.hero-txt p{margin:10px 0 0;color:#DCE7F7;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--brand);border:0;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;min-height:44px;align-self:flex-start}
+.btn:hover{background:var(--brand-soft)}
+.btn-s{background:var(--brand);color:#fff}
+.btn-s:hover{background:var(--brand-2)}
+.btn small{font-weight:600;opacity:.75;display:block;font-size:13px}
+.anillo{display:flex;align-items:center;gap:24px}
+.anillo svg{width:150px;height:150px;flex:none}
+.anillo .pc{font-size:40px;font-weight:700;line-height:1;color:var(--brand)}
+.anillo .lb{color:var(--ink-2);font-size:15px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.cifra{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.cifra b{display:block;font-size:22px;line-height:1.2}
+.cifra span{display:block;font-size:13px;line-height:1.3;color:var(--ink-2);margin-top:2px}
+.fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.tarjeta{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
+.tarjeta .ico{width:42px;height:42px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.tarjeta h3{margin:4px 0 0;font-size:19px}
+.tarjeta p{margin:0;color:var(--ink-2);font-size:15px}
+.tarjeta.off{opacity:.75}
+.tarjeta.off .ico{background:var(--surface-2);color:var(--ink-3)}
+.etq{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);align-self:flex-start}
+.etq.ok{background:var(--ok-soft);color:var(--ok)}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:12px;border-top:1px solid var(--rule)}
+.dato{padding:14px 12px 4px 0}
+.dato b{display:block;font-size:24px;line-height:1.2;color:var(--brand)}
+.dato span{font-size:14px;color:var(--ink-2)}
+.fuente{font-size:13px;color:var(--ink-3);margin-top:12px}
+
+/* Temario */
+.buscar{position:relative;margin-bottom:18px}
+.buscar input{width:100%;font:inherit;font-size:16px;padding:12px 14px 12px 44px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);min-height:48px}
+.buscar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tema{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit}
+.tema:hover{border-color:#B9C9E2}
+.tema .num{width:48px;height:48px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:19px;display:grid;place-items:center}
+.tema.hecho .num{background:var(--ok);color:#fff}
+.tema h3{margin:0;font-size:17px;line-height:1.3}
+.tema .meta{font-size:13px;color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+.barra{height:6px;border-radius:99px;background:var(--surface-2);margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.tema.hecho .barra i{background:var(--ok)}
+.res{display:flex;flex-direction:column;gap:8px}
+.vacio{color:var(--ink-2);padding:20px;text-align:center}
+
+/* Tema */
+.normas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.norma{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 18px}
+.norma.falta{background:transparent;border-style:dashed}
+.norma .ttl{font-weight:600;line-height:1.35}
+.norma .ttl a{color:var(--ink);text-decoration:none}
+.norma .ttl a:hover{color:var(--brand)}
+.norma .inf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:6px;font-size:14px;color:var(--ink-3)}
+.norma .inf svg{width:15px;height:15px}
+.partes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.parte{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;color:var(--brand);background:var(--brand-soft);padding:7px 12px;border-radius:8px}
+.parte.hecha{background:var(--ok-soft);color:var(--ok)}
+.parte em{font-style:normal;font-weight:400;font-size:13px;opacity:.8}
+
+/* Apunte dentro de la app */
+.app-ap .ap{padding-top:0}
+.app-ap .ap-barra{top:60px}
+.app-ap .ap-toc{top:136px}
+.pie-ap{max-width:1120px;margin:-50px auto 0;padding:0 20px 100px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sig{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.sig:hover{border-color:#B9C9E2}
+.sig small{color:var(--ink-3);font-weight:600;font-size:13px}
+.sig.der{text-align:right;grid-column:2}
+.volver{display:inline-flex;align-items:center;gap:6px;max-width:1120px;margin:18px auto 0;padding:0 20px;font-weight:600;text-decoration:none;font-size:15px;width:100%}
+
+/* Tests (pendiente) */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.aviso{display:flex;gap:14px;align-items:flex-start;background:var(--warn-soft);color:#5C4400;border-radius:12px;padding:16px 18px}
+.aviso svg{color:var(--warn);margin-top:3px}
+
+.salir{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px;min-height:38px}
+.salir:hover{background:rgba(255,255,255,.12)}
+.nav[hidden],.tabs[hidden],[hidden]{display:none!important}
+.acceso{max-width:480px;padding-top:56px}
+.acc{padding:30px 30px 24px}
+.campo{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+.campo input{font:inherit;font-size:16px;font-weight:400;padding:11px 13px;border:1px solid var(--rule);border-radius:10px;min-height:46px;background:#fff}
+.campo input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.btn.ancho{width:100%;justify-content:center;align-self:stretch}
+.amsg{background:var(--warn-soft);color:#5C4400;border-radius:10px;padding:10px 12px;margin:4px 0 14px;font-size:15px}
+.alt{margin:16px 0 0;text-align:center;color:var(--ink-2);font-size:15px}
+.inv-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.inv-form .campo{margin:0}
+.inv-form .btn{min-height:46px}
+.norma.inv{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.quitar{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;color:#A3122A;font-weight:600;min-height:40px}
+.carga{padding:80px 20px;text-align:center;color:var(--ink-2)}
+.tabs{display:none}
+
+@media (max-width:860px){
+  .inv-form{grid-template-columns:minmax(0,1fr)}
+  .salir{padding:6px 10px}
+  .hero,.fila{grid-template-columns:minmax(0,1fr)}
+  .temas{grid-template-columns:minmax(0,1fr)}
+  .plan{grid-template-columns:minmax(0,1fr)}
+  .datos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:12px;font-weight:600;color:var(--ink-3);text-decoration:none;min-height:52px}
+  .tabs a.on{color:var(--brand)}
+  .vista{padding:20px 14px 100px}
+  .app-ap .ap-toc{top:auto}
+  .pie-ap{grid-template-columns:minmax(0,1fr);margin-top:-60px}
+  .sig.der{grid-column:auto}
+  .anillo svg{width:120px;height:120px}
+}
+@media (max-width:480px){.cifras{grid-template-columns:minmax(0,1fr)}.marca small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="marca" href="#inicio" aria-label="Rumbo a Oficial, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 5l3.2 11L16 27l-3.2-11z" fill="#fff"/><circle cx="16" cy="16" r="2.2" fill="#0B4EA2"/></svg><span>Rumbo a Oficial<small>Guardia Civil · promoción interna</small></span></a>
+  <nav class="nav" aria-label="Secciones" hidden>
+    <a href="#inicio" data-sec="inicio">Inicio</a>
+    <a href="#temario" data-sec="temario">Temario</a>
+    <a href="#tests" data-sec="tests">Tests <span class="pr">Pronto</span></a>
+    <a href="#examen" data-sec="examen">El examen</a>
+    <a href="#invitados" data-sec="invitados" class="solo-admin" hidden>Invitados</a>
+  </nav>
+  <button id="salir" class="salir" type="button" hidden>Salir</button>
+</div></header>
+<main id="main"><div class="carga">Cargando…</div></main>
+<nav class="tabs" aria-label="Secciones" hidden>
+  <a href="#inicio" data-sec="inicio"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
+  <a href="#temario" data-sec="temario"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Temario</a>
+  <a href="#tests" data-sec="tests"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</a>
+  <a href="#examen" data-sec="examen"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Examen</a>
+</nav>
+<script src="supabase.js"></script>
+<script>/* ===== Apuntes: vista de estudio de una norma ===== */
+// Pinta un objeto de apuntes (cursos/<curso>/apuntes/*.js) como HTML e incorpora la parte interactiva:
+// modo repaso (tapar negritas), clasificadores, tarjetas que giran, verdadero/falso, progreso por apartado.
+// Sin manejadores inline: todo se engancha con addEventListener (delegación en la raíz).
+const AP = {};
+AP.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+AP.ICON = {
+  ojo: I('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'),
+  nota: I('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+  def: I('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+  boe: I('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>'),
+  reloj: I('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  ok: I('<path d="M20 6 9 17l-5-5"/>'),
+  x: I('<path d="M18 6 6 18M6 6l12 12"/>'),
+  ojoab: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  giro: I('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
+  balanza: I('<path d="M12 3v18M7 21h10M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0L6 7zM18 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>'),
+  usuarios: I('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
+  esposas: I('<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M11 15h2M7 11V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/>'),
+  reloj2: I('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  candado: I('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+  persona: I('<circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>'),
+  escudo: I('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  edificio: I('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/>'),
+  ciudad: I('<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>')
+};
+AP.uid = 0;
+AP.bloque = function (b) {
+  const id = 'b' + (++AP.uid);
+  switch (b.k) {
+    case 'p': return `<p class="rv">${b.t}</p>`;
+    case 'h3': return `<h3 class="rv">${b.t}</h3>`;
+    case 'ul': return `<ul class="ap-ul rv">${b.t.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    case 'ojo': return `<aside class="ap-call ap-ojo rv"><div class="ap-call-h">${AP.ICON.ojo}<span>Ojo en el examen</span></div><p>${b.t}</p></aside>`;
+    case 'nota': return `<aside class="ap-call ap-nota rv"><div class="ap-call-h">${AP.ICON.nota}<span>Para que no te confunda</span></div><p>${b.t}</p></aside>`;
+    case 'def': return `<aside class="ap-call ap-def rv"><div class="ap-call-h">${AP.ICON.def}<span>${b.h}</span></div><p>${b.t}</p></aside>`;
+    case 'arts': return `<dl class="ap-arts rv">${b.t.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl>`;
+    case 'tabla': return `<div class="ap-tabla-w rv"><table class="ap-tabla"><thead><tr>${b.cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${b.filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'compara': return `<figure class="ap-fig rv"><figcaption>${b.titulo}</figcaption><div class="ap-compara"><div><h4>${b.a.h}</h4><p>${b.a.t}</p></div><div><h4>${b.z.h}</h4><p>${b.z.t}</p></div></div></figure>`;
+    case 'esquema':
+      if (b.vertical) return `<figure class="ap-fig rv"><figcaption>${b.titulo}</figcaption><ol class="ap-cadena">${b.nodos.map((n, i) => `<li style="--i:${i}"><strong>${n.h}</strong><span>${n.d}</span></li>`).join('')}</ol></figure>`;
+      return `<figure class="ap-fig rv"><figcaption>${b.titulo}</figcaption><div class="ap-esq ${b.cols ? 'c' + b.cols : 'ap-esq-filas'}">${b.nodos.map((n, i) => `<div class="ap-nodo" style="--i:${i}">${n.i && AP.ICON[n.i] ? `<div class="ap-nodo-i">${AP.ICON[n.i]}</div>` : ''}<div class="ap-nodo-h"><b>${n.h}</b>${n.s ? `<span>${n.s}</span>` : ''}</div><p>${n.d}</p></div>`).join('')}</div></figure>`;
+    case 'clave': return `<div class="ap-clave rv">${b.t.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
+    case 'svg': return `<figure class="ap-fig ap-info rv"><figcaption>${b.titulo}</figcaption>${(AP.INFO[b.svg] || (() => ''))()}${b.pie ? `<p class="ap-pie">${b.pie}</p>` : ''}</figure>`;
+    case 'flip': return `<div class="ap-flips rv">${b.t.map(([a, z]) => `<button type="button" class="ap-flip" data-act="flip"><span class="ap-flip-in"><span class="ap-flip-a">${a}<i>${AP.ICON.giro}Toca para ver</i></span><span class="ap-flip-z"><span>${z}</span></span></span></button>`).join('')}</div>`;
+    case 'clasifica': return `<div class="ap-cla rv" id="${id}" data-n="${b.items.length}"><div class="ap-cla-h"><div><span class="ap-cla-k">Ponte a prueba</span><h4>${b.titulo}</h4></div><div class="ap-cla-score"><b>0</b> / ${b.items.length}</div></div><ul>${b.items.map(([t, c]) => `<li data-c="${c}"><span class="ap-cla-t">${t}</span><span class="ap-cla-bs">${b.cats.map((n, j) => `<button type="button" data-act="cla" data-j="${j}">${n}</button>`).join('')}</span></li>`).join('')}</ul><button type="button" class="ap-mini" data-act="cla-reset">Volver a empezar</button></div>`;
+    case 'vf': return `<div class="ap-vf rv"><div class="ap-vf-h">${AP.ICON.ok}<span>¿Lo has pillado?</span></div>${b.t.map(([s, a, e]) => `<div class="ap-vf-q" data-a="${a ? 1 : 0}"><p>${s}</p><div class="ap-vf-bs"><button type="button" data-act="vf" data-v="1">Verdadero</button><button type="button" data-act="vf" data-v="0">Falso</button></div><p class="ap-vf-e">${e}</p></div>`).join('')}</div>`;
+    default: return '';
+  }
+};
+
+/* Infografías dibujadas */
+AP.INFO = {};
+AP.INFO.territorio = () => `<svg class="ap-svg" viewBox="0 0 760 330" role="img" aria-label="Reparto territorial entre Policía Nacional y Guardia Civil">
+  <defs><pattern id="olas" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 6q5.5-6 11 0t11 0" fill="none" stroke="#9CC3E6" stroke-width="1.4"/></pattern></defs>
+  <rect x="0" y="0" width="150" height="330" fill="#DCEBF8"/><rect x="0" y="0" width="150" height="330" fill="url(#olas)"/>
+  <path d="M150 0 C 170 60 140 110 165 160 S 150 260 175 330 L 760 330 L 760 0 Z" fill="#E6F2EA" stroke="#8DB89A" stroke-width="2"/>
+  <rect x="96" y="0" width="54" height="330" fill="#1B7A45" opacity=".14"/>
+  <text x="74" y="300" text-anchor="middle" class="t-s" fill="#1F5F8B">MAR</text>
+  <text x="123" y="30" text-anchor="middle" class="t-xs" fill="#1B7A45" transform="rotate(-90 123 30)" dx="-120">Mar territorial (Guardia Civil)</text>
+  <path d="M200 250 C 300 230 330 170 430 160 S 600 120 720 70" fill="none" stroke="#C9D3CC" stroke-width="9" stroke-linecap="round"/>
+  <path d="M200 250 C 300 230 330 170 430 160 S 600 120 720 70" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 9"/>
+  <path d="M430 160 C 470 220 520 260 650 285" fill="none" stroke="#C9D3CC" stroke-width="7" stroke-linecap="round"/>
+  <g><circle cx="430" cy="160" r="62" fill="#0B4EA2" opacity=".16"/><circle cx="430" cy="160" r="40" fill="#0B4EA2"/>
+  <text x="430" y="156" text-anchor="middle" class="t-b" fill="#fff">Capital de</text><text x="430" y="173" text-anchor="middle" class="t-b" fill="#fff">provincia</text></g>
+  <g><circle cx="650" cy="285" r="22" fill="#0B4EA2" opacity=".18"/><circle cx="650" cy="285" r="13" fill="#0B4EA2"/></g>
+  <text x="650" y="320" text-anchor="middle" class="t-xs" fill="#0B4EA2">Núcleo urbano fijado por el Gobierno</text>
+  ${[[250, 110], [300, 280], [560, 60], [600, 200], [700, 150], [240, 190], [520, 300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#1B7A45"/>`).join('')}
+  <text x="560" y="40" text-anchor="middle" class="t-xs" fill="#1B7A45">Pueblos</text>
+  <text x="625" y="105" text-anchor="middle" class="t-xs" fill="#5C6B62">Vía interurbana</text>
+  <g transform="translate(205 18)"><rect width="16" height="16" rx="4" fill="#0B4EA2"/><text x="24" y="13" class="t-s" fill="#15181C">Policía Nacional</text>
+  <rect x="150" width="16" height="16" rx="4" fill="#1B7A45"/><text x="174" y="13" class="t-s" fill="#15181C">Guardia Civil</text></g>
+</svg>`;
+
+AP.INFO.garantias = () => `<svg class="ap-svg" viewBox="0 0 760 330" role="img" aria-label="Niveles de protección de los derechos">
+  <rect x="10" y="10" width="470" height="310" rx="18" fill="#E7EEF8" stroke="#9DB8DF" stroke-width="2"/>
+  <text x="30" y="42" class="t-b" fill="#0B4EA2">Capítulo 2.º entero (arts. 14-38)</text>
+  <text x="30" y="64" class="t-xs" fill="#4F5862">Vincula a todos los poderes · reserva de ley · contenido esencial</text>
+  <text x="30" y="82" class="t-xs" fill="#4F5862">recurso de inconstitucionalidad</text>
+  <rect x="50" y="104" width="390" height="196" rx="16" fill="#0B4EA2"/>
+  <text x="72" y="136" class="t-b" fill="#fff">Art. 14 + Sección 1.ª (15-29) + art. 30.2</text>
+  <text x="72" y="160" class="t-xs" fill="#DCE7F6">Todo lo anterior y además:</text>
+  <g fill="#fff"><circle cx="80" cy="190" r="5"/><circle cx="80" cy="222" r="5"/><circle cx="80" cy="254" r="5"/></g>
+  <text x="96" y="195" class="t-s" fill="#fff">Procedimiento preferente y sumario</text>
+  <text x="96" y="227" class="t-s" fill="#fff">Recurso de amparo ante el TC</text>
+  <text x="96" y="259" class="t-s" fill="#fff">Desarrollo por ley orgánica (art. 81)</text>
+  <rect x="500" y="10" width="250" height="310" rx="18" fill="#FFF5DB" stroke="#E3C46B" stroke-width="2"/>
+  <text x="520" y="42" class="t-b" fill="#9A6700">Capítulo 3.º (39-52)</text>
+  <text x="520" y="64" class="t-xs" fill="#4F5862">Principios rectores</text>
+  <text x="520" y="110" class="t-s" fill="#15181C">Informan la legislación,</text>
+  <text x="520" y="132" class="t-s" fill="#15181C">la práctica judicial y la</text>
+  <text x="520" y="154" class="t-s" fill="#15181C">actuación de los poderes</text>
+  <text x="520" y="176" class="t-s" fill="#15181C">públicos.</text>
+  <text x="520" y="224" class="t-s" fill="#9A6700">Solo alegables según las</text>
+  <text x="520" y="246" class="t-s" fill="#9A6700">leyes que los desarrollen</text>
+  <text x="520" y="268" class="t-s" fill="#9A6700">(art. 53.3)</text>
+</svg>`;
+
+AP.html = function (a, temaTitulo) {
+  AP.uid = 0;
+  const toc = a.secciones.map((s, i) => `<li><a href="#ap-${s.id}" data-ap="${s.id}"><span class="ap-toc-n">${i + 1}</span><span class="ap-toc-t">${s.h}</span><span class="ap-toc-ok">${AP.ICON.ok}</span></a></li>`).join('');
+  const secs = a.secciones.map((s, i) => `<section class="ap-sec" id="ap-${s.id}" data-sec="${s.id}"><h2><span class="ap-n">${i + 1}</span>${s.h}</h2>${s.b.map(AP.bloque).join('')}<div class="ap-sec-pie"><button type="button" class="ap-hecho" data-act="hecho">${AP.ICON.ok}<span>Marcar como estudiado</span></button></div></section>`).join('');
+  return `<div class="ap" data-clave="${AP.esc(a.corta)}">
+  <div class="ap-barra"><div class="ap-barra-in"><span class="ap-barra-t">${AP.esc(a.corta)}</span><span class="ap-prog-t"><b class="ap-prog-n">0</b> de ${a.secciones.length} apartados</span><button type="button" class="ap-repaso" data-act="repaso" aria-pressed="false">${AP.ICON.ojoab}<span>Modo repaso</span></button></div><div class="ap-lectura"><i></i></div></div>
+  <header class="ap-cab">
+    <div class="ap-miga">Tema ${a.tema} · ${AP.esc(temaTitulo || '')}</div>
+    <h1>${AP.esc(a.norma)}</h1>
+    <div class="ap-meta">
+      <span class="ap-chip">Entra: <b>${AP.esc(a.entra)}</b></span>
+      <span class="ap-chip">${AP.ICON.reloj}${a.minutos} min de lectura</span>
+      <a class="ap-chip ap-link" href="${a.boe}" target="_blank" rel="noopener">${AP.ICON.boe}Texto en el BOE</a>
+    </div>
+    <div class="ap-ver">${AP.esc(a.version)}</div>
+    <div class="ap-ayuda"><b>Cómo estudiar estos apuntes:</b> léelos una vez enteros; después activa el <b>Modo repaso</b> (arriba), que tapa las palabras clave, y ve destapándolas para comprobar si las recuerdas. Al terminar cada apartado, contesta el «¿Lo has pillado?» y márcalo como estudiado.</div>
+  </header>
+  <div class="ap-cuerpo">
+    <nav class="ap-toc" aria-label="Índice"><div class="ap-toc-h">En estos apuntes</div><ol>${toc}</ol></nav>
+    <article class="ap-texto">${secs}</article>
+  </div>
+</div>`;
+};
+
+AP.enganchar = function (root) {
+  const ap = root.querySelector('.ap');
+  const KEY = 'rumbo-oficial:apuntes:' + ap.dataset.clave;
+  let est = {};
+  try { est = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { est = {}; }
+  const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(est)); } catch (e) { /* sin almacenamiento */ } };
+  const links = [...root.querySelectorAll('.ap-toc a')];
+  const pinta = () => {
+    let n = 0;
+    root.querySelectorAll('.ap-sec').forEach(s => {
+      const h = !!est[s.dataset.sec]; if (h) n++;
+      s.classList.toggle('hecha', h);
+      const bt = s.querySelector('.ap-hecho span'); if (bt) bt.textContent = h ? 'Estudiado' : 'Marcar como estudiado';
+    });
+    links.forEach(l => l.classList.toggle('hecha', !!est[l.dataset.ap]));
+    root.querySelector('.ap-prog-n').textContent = n;
+  };
+  pinta();
+  links.forEach(l => l.addEventListener('click', e => {
+    e.preventDefault();
+    const s = root.querySelector('#ap-' + l.dataset.ap);
+    if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) {
+      const k = e.target.closest('.ap-texto b');
+      if (k && ap.classList.contains('repaso')) k.classList.toggle('vis');
+      return;
+    }
+    const act = b.dataset.act;
+    if (act === 'repaso') {
+      const on = !ap.classList.contains('repaso');
+      ap.classList.toggle('repaso', on); b.setAttribute('aria-pressed', on);
+      root.querySelectorAll('.ap-texto b.vis').forEach(x => x.classList.remove('vis'));
+    } else if (act === 'hecho') {
+      const s = b.closest('.ap-sec'); est[s.dataset.sec] = !est[s.dataset.sec]; guarda(); pinta();
+    } else if (act === 'flip') {
+      b.classList.toggle('gir');
+    } else if (act === 'vf') {
+      const q = b.closest('.ap-vf-q'); if (q.classList.contains('resp')) return;
+      const bien = b.dataset.v === q.dataset.a;
+      q.classList.add('resp', bien ? 'bien' : 'mal'); b.classList.add('elegida');
+    } else if (act === 'cla') {
+      const li = b.closest('li'); if (li.classList.contains('resp')) return;
+      const bien = b.dataset.j === li.dataset.c;
+      li.classList.add('resp', bien ? 'bien' : 'mal'); b.classList.add('elegida');
+      li.querySelectorAll('button').forEach(x => { if (x.dataset.j === li.dataset.c) x.classList.add('correcta'); });
+      const box = b.closest('.ap-cla');
+      box.querySelector('.ap-cla-score b').textContent = box.querySelectorAll('li.bien').length;
+      if (box.querySelectorAll('li.resp').length === +box.dataset.n) box.classList.add('fin');
+    } else if (act === 'cla-reset') {
+      const box = b.closest('.ap-cla'); box.classList.remove('fin');
+      box.querySelectorAll('li').forEach(li => li.classList.remove('resp', 'bien', 'mal'));
+      box.querySelectorAll('li button').forEach(x => x.classList.remove('elegida', 'correcta'));
+      box.querySelector('.ap-cla-score b').textContent = 0;
+    }
+  });
+  const barra = root.querySelector('.ap-lectura i');
+  const lee = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); barra.style.width = (p * 100).toFixed(1) + '%'; };
+  window.addEventListener('scroll', lee, { passive: true }); lee();
+  const limpia = [() => window.removeEventListener('scroll', lee)];
+  const soltar = () => limpia.forEach(f => f());
+  if (!('IntersectionObserver' in window)) { root.querySelectorAll('.rv').forEach(x => x.classList.add('in')); return soltar; }
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', 'ap-' + l.dataset.ap === en.target.id)); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  root.querySelectorAll('.ap-sec').forEach(s => io.observe(s));
+  const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.rv').forEach(x => rv.observe(x));
+  limpia.push(() => io.disconnect(), () => rv.disconnect());
+  return soltar;
+};
+if (typeof module !== 'undefined') module.exports = AP;
+
+/* ===== Rumbo a Oficial · lógica de la app (navegación por #ancla, progreso en este navegador) ===== */
+{
+const $ = s => document.querySelector(s);
+const esc = AP.esc;
+const SVG = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {
+  inicio: SVG('<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>'),
+  temario: SVG('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+  tests: SVG('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'),
+  examen: SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  buscar: SVG('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  reloj: SVG('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  candado: SVG('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+  flecha: SVG('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  atras: SVG('<path d="M19 12H5M11 18l-6-6 6-6"/>'),
+  ok: SVG('<path d="M20 6 9 17l-5-5"/>'),
+  aviso: SVG('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
+  simulacro: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'),
+  fallos: SVG('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')
+};
+let D = null, soltar = null;
+
+/* --- progreso guardado por AP.enganchar: 'rumbo-oficial:apuntes:<corta>' = {apartado:true} --- */
+const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
+const hechos = a => { const e = leer('rumbo-oficial:apuntes:' + a.corta) || {}; return a.secs.filter(s => e[s]).length; };
+const stApunte = a => { const h = hechos(a); return { h, t: a.secs.length, fin: h === a.secs.length }; };
+function stTema(t) {
+  let h = 0, tot = 0, fin = 0, n = 0;
+  t.normas.forEach(no => no.aps.forEach(a => { const s = stApunte(D.ap[a]); h += s.h; tot += s.t; n++; if (s.fin) fin++; }));
+  return { h, tot, fin, n, pc: tot ? Math.round(100 * h / tot) : 0 };
+}
+function stGlobal() {
+  let h = 0, tot = 0, fin = 0, n = 0, min = 0;
+  Object.values(D.ap).forEach(a => { const s = stApunte(a); h += s.h; tot += s.t; n++; if (s.fin) fin++; min += a.minutos; });
+  return { h, tot, fin, n, min, pc: tot ? (h && h * 100 < tot ? Math.round(1000 * h / tot) / 10 : Math.round(100 * h / tot)) : 0 };
+}
+
+/* --- piezas --- */
+const barra = pc => `<div class="barra"><i style="width:${pc}%"></i></div>`;
+function anillo(pc) {
+  const r = 52, c = 2 * Math.PI * r, arco = pc > 0 ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#0B4EA2" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(c * pc / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>` : '';
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="${pc} % estudiado"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E7EEF8" stroke-width="12"/>${arco}</svg>`;
+}
+const normaTxt = no => esc(no.norma);
+
+/* --- vistas --- */
+function vInicio() {
+  const g = stGlobal(), ult = leer('rumbo-oficial:ultimo'), ua = ult && D.ap[ult];
+  const sigAp = ua ? ua : D.ap[D.temas[0].normas.find(n => n.aps.length).aps[0]];
+  const cont = ua ? `Continuar: ${esc(ua.corta)}` : 'Empezar por el tema 1';
+  return `<div class="vista">
+  <section class="hero">
+    <div class="hero-txt">
+      <div><h1>Tu preparación para Oficial de la Guardia Civil</h1>
+      <p>Promoción interna. Apuntes de las ${D.totalNormas} normas del programa vigente, tema a tema, con esquemas, repaso activo y avance guardado.</p></div>
+      <a class="btn" href="#n-${sigAp.file}">${IC.flecha}<span>${cont}<small>Tema ${sigAp.tema}</small></span></a>
+    </div>
+    <div class="panel">
+      <div class="anillo">${anillo(g.pc)}<div><div class="pc">${String(g.pc).replace('.', ',')} %</div><div class="lb">del temario estudiado<br>${g.h} de ${g.tot} apartados</div></div></div>
+      <div class="cifras">
+        <div class="cifra"><b>${g.fin} / ${g.n}</b><span>apuntes completados</span></div>
+        <div class="cifra"><b>${D.conAp} / ${D.totalNormas}</b><span>normas con apuntes</span></div>
+        <div class="cifra"><b>${Math.round(g.min / 60)} h</b><span>de lectura en total</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="fila">
+    <a class="tarjeta" href="#temario"><span class="ico">${IC.temario}</span><h3>Temario</h3><p>31 temas del BOGC nº 28/2026, con los apuntes de cada norma y tu progreso.</p><span class="etq ok">Disponible</span></a>
+    <a class="tarjeta off" href="#tests"><span class="ico">${IC.tests}</span><h3>Tests por tema</h3><p>Preguntas de exámenes reales, por tema y por norma, con su explicación.</p><span class="etq">Próximamente</span></a>
+    <a class="tarjeta off" href="#tests"><span class="ico">${IC.simulacro}</span><h3>Simulacros</h3><p>Examen completo cronometrado con la puntuación oficial.</p><span class="etq">Próximamente</span></a>
+  </section>
+  <section class="panel">
+    <h2 style="margin:0;font-size:21px">Temas en curso</h2>
+    <div class="temas" style="margin-top:14px">${D.temas.filter(t => { const s = stTema(t); return s.h > 0 && s.pc < 100; }).slice(0, 4).map(tarjTema).join('') || '<p class="sub" style="margin:0">Aún no has marcado ningún apartado como estudiado. Al terminar cada apartado de unos apuntes, pulsa «Marcar como estudiado» y aquí verás tu avance.</p>'}</div>
+  </section>
+</div>`;
+}
+function tarjTema(t) {
+  const s = stTema(t), pend = t.normas.filter(n => !n.aps.length).length;
+  return `<a class="tema ${s.n && s.pc === 100 ? 'hecho' : ''}" href="#tema-${t.n}" data-q="${esc((t.t + ' ' + t.normas.map(n => n.norma).join(' ')).toLowerCase())}">
+    <span class="num">${t.n}</span>
+    <span><h3>${esc(t.t)}</h3><span class="meta"><span>${t.normas.length} norma${t.normas.length > 1 ? 's' : ''}</span><span>${s.fin} de ${s.n} apuntes completados</span>${pend ? `<span>${pend} pendiente${pend > 1 ? 's' : ''}</span>` : ''}</span>${barra(s.pc)}</span></a>`;
+}
+function vTemario() {
+  return `<div class="vista">
+  <h1 class="h1">Temario</h1><p class="sub">Programa vigente: BOGC nº 28, de 7 de abril de 2026 (Apéndice II). Busca una norma o entra en un tema.</p>
+  <label class="buscar">${IC.buscar}<input id="q" type="search" placeholder="Buscar: «extranjería», «LO 4/2015», «Schengen»…" autocomplete="off" aria-label="Buscar en el temario"></label>
+  <div id="resq" class="res" hidden></div>
+  <div class="temas" id="lista">${D.temas.map(tarjTema).join('')}</div>
+</div>`;
+}
+function buscar(q) {
+  const res = $('#resq'), lista = $('#lista');
+  q = q.trim().toLowerCase();
+  if (q.length < 2) { res.hidden = true; lista.hidden = false; return; }
+  const hits = [];
+  D.temas.forEach(t => t.normas.forEach(n => { const txt = (n.norma + ' ' + n.aps.map(a => D.ap[a].corta).join(' ')).toLowerCase(); if (txt.includes(q)) hits.push({ t, n }); }));
+  lista.hidden = true; res.hidden = false;
+  res.innerHTML = hits.length ? `<ul class="normas">${hits.slice(0, 40).map(h => liNorma(h.n, h.t)).join('')}</ul>` : `<div class="vacio">Ninguna norma coincide con «${esc(q)}».</div>`;
+}
+function liNorma(no, t) {
+  if (!no.aps.length) return `<li class="norma falta"><div class="ttl">${normaTxt(no)}</div><div class="inf">${IC.aviso}<span>Norma interna: los apuntes se añadirán cuando tengamos el texto.</span></div></li>`;
+  const aps = no.aps.map(f => D.ap[f]);
+  const min = aps.reduce((m, a) => m + a.minutos, 0);
+  const st = aps.map(stApunte), h = st.reduce((x, s) => x + s.h, 0), tt = st.reduce((x, s) => x + s.t, 0);
+  const titulo = aps.length === 1 ? `<a href="#n-${aps[0].file}">${normaTxt(no)}</a>` : normaTxt(no);
+  const partes = aps.length > 1 ? `<div class="partes">${aps.map((a, i) => `<a class="parte ${st[i].fin ? 'hecha' : ''}" href="#n-${a.file}">${st[i].fin ? IC.ok : ''}${a.serie ? a.serie.n + '. ' + esc(a.serie.nombre) : esc(a.corta)}<em>${st[i].h}/${st[i].t}</em></a>`).join('')}</div>` : '';
+  return `<li class="norma"><div class="ttl">${titulo}</div><div class="inf">${t ? `<span>Tema ${t.n}</span>` : ''}<span style="display:flex;gap:5px;align-items:center">${IC.reloj}${min} min</span><span>${h} de ${tt} apartados estudiados</span>${h === tt ? `<span class="etq ok">Completado</span>` : ''}</div>${partes}</li>`;
+}
+function vTema(n) {
+  const t = D.temas.find(x => x.n === n); if (!t) return vTemario();
+  const s = stTema(t);
+  return `<div class="vista">
+  <div class="miga"><a href="#temario">Temario</a> · Tema ${t.n}</div>
+  <h1 class="h1">${esc(t.t)}</h1>
+  <p class="sub">${t.normas.length} norma${t.normas.length > 1 ? 's' : ''} · ${s.fin} de ${s.n} apuntes completados · ${s.pc} % de los apartados</p>
+  <ul class="normas">${t.normas.map(no => liNorma(no)).join('')}</ul>
+</div>`;
+}
+function vApunte(file) {
+  const a = D.ap[file]; if (!a) return null;
+  poner('rumbo-oficial:ultimo', file);
+  const t = D.temas.find(x => x.n === a.tema);
+  const orden = D.orden, i = orden.indexOf(file), ant = D.ap[orden[i - 1]], sig = D.ap[orden[i + 1]];
+  return `<div class="app-ap"><a class="volver" href="#tema-${a.tema}">${IC.atras}Tema ${a.tema} · ${esc(t.t)}</a><div id="apr">${AP.html(a.obj, t.t)}</div>
+  <nav class="pie-ap" aria-label="Siguientes apuntes">${ant ? `<a class="sig" href="#n-${ant.file}"><small>Anteriores</small>${esc(ant.corta)}</a>` : ''}${sig ? `<a class="sig der" href="#n-${sig.file}"><small>Siguientes · Tema ${sig.tema}</small>${esc(sig.corta)}</a>` : ''}</nav></div>`;
+}
+function vTests() {
+  return `<div class="vista">
+  <h1 class="h1">Tests y simulacros</h1><p class="sub">Esta parte se activará cuando tengamos los exámenes de convocatorias anteriores.</p>
+  <div class="aviso">${IC.aviso}<div>Las preguntas se basarán en exámenes reales, no inventadas. Mientras tanto, cada apunte trae sus propias preguntas de verdadero o falso y ejercicios para comprobar lo aprendido.</div></div>
+  <div class="plan">
+    <div class="tarjeta off"><span class="ico">${IC.tests}</span><h3>Test por tema</h3><p>Preguntas filtradas por tema y por norma, con la explicación y el artículo de referencia.</p><span class="etq">Próximamente</span></div>
+    <div class="tarjeta off"><span class="ico">${IC.simulacro}</span><h3>Simulacro de examen</h3><p>Examen completo con tiempo y la fórmula de puntuación de la convocatoria.</p><span class="etq">Próximamente</span></div>
+    <div class="tarjeta off"><span class="ico">${IC.fallos}</span><h3>Repaso de fallos</h3><p>Vuelve sobre las preguntas que fallaste hasta dominarlas.</p><span class="etq">Próximamente</span></div>
+  </div>
+</div>`;
+}
+function vExamen() {
+  return `<div class="vista">
+  <h1 class="h1">El examen</h1><p class="sub">Acceso a la Escala de Oficiales por promoción profesional, modalidad de promoción interna.</p>
+  <section class="panel">
+    <h2 style="margin:0;font-size:21px">Prueba de conocimientos</h2>
+    <div class="datos">
+      <div class="dato"><b>100</b><span>preguntas de materias profesionales</span></div>
+      <div class="dato"><b>20</b><span>preguntas de inglés</span></div>
+      <div class="dato"><b>130 min</b><span>de duración</span></div>
+      <div class="dato"><b>A − E/3</b><span>cada error resta un tercio de acierto</span></div>
+    </div>
+    <ul style="margin:16px 0 0;padding-left:20px;color:var(--ink-2)">
+      <li>Cuatro opciones por pregunta y 6 preguntas de reserva.</li>
+      <li>Mínimos para superar la prueba: 40 en materias profesionales y 8 en inglés.</li>
+      <li>Además: concurso de méritos, pruebas psicotécnicas, pruebas físicas y entrevista.</li>
+    </ul>
+    <p class="fuente">Formato según la convocatoria de 2025 (BOGC nº 34, de 29 de abril de 2025). Programa: BOGC nº 28, de 7 de abril de 2026. Compruébalo siempre en la convocatoria del año.</p>
+  </section>
+  <section class="panel" style="margin-top:22px">
+    <h2 style="margin:0 0 8px;font-size:21px">Requisito</h2>
+    <p style="margin:0;color:var(--ink-2)">Pertenecer a la Escala de Suboficiales con al menos 2 años de servicio en ella.</p>
+  </section>
+</div>`;
+}
+
+/* --- enrutado --- */
+function ruta() {
+  if (!D) return;
+  if (soltar) { soltar(); soltar = null; }
+  const h = location.hash.replace(/^#/, '') || 'inicio';
+  let html, sec = 'inicio';
+  if (h === 'temario') { html = vTemario(); sec = 'temario'; }
+  else if (/^tema-\d+$/.test(h)) { html = vTema(+h.slice(5)); sec = 'temario'; }
+  else if (h.startsWith('n-')) { html = vApunte(h.slice(2)) || vTemario(); sec = 'temario'; }
+  else if (h === 'tests') { html = vTests(); sec = 'tests'; }
+  else if (h === 'examen') { html = vExamen(); sec = 'examen'; }
+  else if (h === 'invitados') { vInvitados().then(x => { $('#main').innerHTML = x; }); html = '<div class="carga">…</div>'; sec = 'invitados'; }
+  else if (h.startsWith('ap-')) return; // anclas internas de los apuntes
+  else html = vInicio();
+  const main = $('#main'), nuevo = document.createElement('main');
+  nuevo.id = 'main'; nuevo.innerHTML = html; main.replaceWith(nuevo);
+  document.querySelectorAll('[data-sec]').forEach(a => a.classList.toggle('on', a.dataset.sec === sec));
+  window.scrollTo(0, 0);
+  const apr = $('#apr'); if (apr) soltar = AP.enganchar(apr);
+  const q = $('#q'); if (q) q.addEventListener('input', () => buscar(q.value));
+  document.title = h.startsWith('n-') && D.ap[h.slice(2)] ? 'Rumbo a Oficial · ' + D.ap[h.slice(2)].corta : 'Rumbo a Oficial';
+}
+window.addEventListener('hashchange', ruta);
+
+/* --- cuenta, temario protegido y progreso sincronizado --- */
+const SB = supabase.createClient('https://ebdziazmfvomtlggrqsy.supabase.co', 'sb_publishable_7kKTke3sGL3D3qdzwO8gVg_6xFDTjkt');
+let USR = null, ADMIN = false, ultSync = '';
+const PRE = 'rumbo-oficial:';
+function progresoLocal() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PRE)) o[k] = localStorage.getItem(k); } return o; }
+async function bajarProgreso() {
+  const { data } = await SB.from('progreso').select('datos').eq('user_id', USR.id).maybeSingle();
+  const rem = (data && data.datos) || {};
+  Object.entries(rem).forEach(([k, v]) => {
+    if (!k.startsWith(PRE)) return;
+    if (k.startsWith(PRE + 'apuntes:')) { // unir apartados estudiados
+      let a = {}, b = {}; try { a = JSON.parse(localStorage.getItem(k) || '{}'); b = JSON.parse(v || '{}'); } catch (e) { }
+      localStorage.setItem(k, JSON.stringify(Object.assign({}, b, a)));
+    } else if (localStorage.getItem(k) == null) localStorage.setItem(k, v);
+  });
+  ultSync = '';
+}
+async function subirProgreso() {
+  if (!USR) return;
+  const d = progresoLocal(), j = JSON.stringify(d); if (j === ultSync) return;
+  const { error } = await SB.from('progreso').upsert({ user_id: USR.id, datos: d, actualizado: new Date().toISOString() });
+  if (!error) ultSync = j;
+}
+setInterval(subirProgreso, 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') subirProgreso(); });
+window.addEventListener('hashchange', () => setTimeout(subirProgreso, 500));
+
+function vAcceso(msg, modo) {
+  modo = modo || 'entrar';
+  document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = true);
+  $('#salir').hidden = true;
+  $('#main').innerHTML = `<div class="vista acceso"><div class="panel acc">
+    <h1 class="h1">${modo === 'entrar' ? 'Entra en Rumbo a Oficial' : 'Crea tu cuenta'}</h1>
+    <p class="sub">${modo === 'entrar' ? 'Acceso solo para invitados.' : 'Solo pueden registrarse los correos invitados. Elige tu contraseña (mínimo 8 caracteres).'}</p>
+    <form id="facc" novalidate>
+      <label class="campo">Correo<input id="aem" type="email" autocomplete="email" required></label>
+      <label class="campo">Contraseña<input id="apw" type="password" autocomplete="${modo === 'entrar' ? 'current-password' : 'new-password'}" minlength="8" required></label>
+      <div id="amsg" class="amsg" ${msg ? '' : 'hidden'}>${msg ? esc(msg) : ''}</div>
+      <button class="btn btn-s ancho" type="submit">${modo === 'entrar' ? 'Entrar' : 'Crear cuenta'}</button>
+    </form>
+    <p class="alt">${modo === 'entrar' ? '¿Primera vez? <a href="#" id="acam">Crea tu cuenta</a>' : '¿Ya tienes cuenta? <a href="#" id="acam">Entra</a>'}</p>
+  </div></div>`;
+  $('#acam').addEventListener('click', e => { e.preventDefault(); vAcceso('', modo === 'entrar' ? 'registro' : 'entrar'); });
+  $('#facc').addEventListener('submit', async e => {
+    e.preventDefault();
+    const em = $('#aem').value.trim().toLowerCase(), pw = $('#apw').value, out = $('#amsg'), bt = e.target.querySelector('button');
+    const dice = t => { out.hidden = false; out.textContent = t; };
+    if (!em || pw.length < 8) return dice('Escribe tu correo y una contraseña de al menos 8 caracteres.');
+    bt.disabled = true;
+    const r = modo === 'entrar' ? await SB.auth.signInWithPassword({ email: em, password: pw }) : await SB.auth.signUp({ email: em, password: pw });
+    bt.disabled = false;
+    if (r.error) {
+      const m = r.error.message || '';
+      return dice(/invitado|Database error/i.test(m) ? 'Este correo no está invitado. Pide acceso al administrador.' : /Invalid login/i.test(m) ? 'Correo o contraseña incorrectos.' : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta: entra con tu contraseña.' : 'No se ha podido: ' + m);
+    }
+    if (!r.data.session) return dice('Cuenta creada. Revisa tu correo para confirmarla y después entra.');
+  });
+}
+async function arrancar(session) {
+  USR = session.user;
+  $('#main').innerHTML = '<div class="carga">Cargando el temario…</div>';
+  const { data, error } = await SB.from('contenido').select('version,datos').eq('id', 'oficial').maybeSingle();
+  if (error || !data) { await SB.auth.signOut(); return vAcceso('Tu cuenta no tiene acceso al temario. Pide acceso al administrador.'); }
+  const me = await SB.from('permitidos').select('es_admin,nombre').eq('email', USR.email.toLowerCase()).maybeSingle();
+  ADMIN = !!(me.data && me.data.es_admin);
+  document.querySelectorAll('.solo-admin').forEach(x => x.hidden = !ADMIN);
+  await bajarProgreso();
+  D = data.datos; D.ap = {}; D.orden = [];
+  D.apuntes.forEach(a => { D.ap[a.file] = a; D.orden.push(a.file); });
+  document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = false);
+  $('#salir').hidden = false;
+  ruta();
+}
+async function salir() {
+  await subirProgreso();
+  Object.keys(progresoLocal()).forEach(k => localStorage.removeItem(k));
+  D = null; USR = null; await SB.auth.signOut(); vAcceso();
+}
+$('#salir').addEventListener('click', salir);
+let arrancado = false;
+SB.auth.onAuthStateChange((ev, session) => {
+  if (session && !arrancado) { arrancado = true; arrancar(session); }
+  if (!session) { arrancado = false; if (ev !== 'INITIAL_SESSION' || !D) vAcceso(); }
+});
+
+/* --- invitados (solo administrador) --- */
+async function vInvitados() {
+  if (!ADMIN) return vInicio();
+  setTimeout(pintaInvitados, 0);
+  return `<div class="vista"><h1 class="h1">Invitados</h1><p class="sub">Solo estos correos pueden crear cuenta y estudiar. Después, cada invitado entra en la app, pulsa «Crea tu cuenta» y elige su contraseña.</p>
+  <form id="finv" class="panel inv-form"><label class="campo">Correo<input id="iem" type="email" required></label><label class="campo">Nombre<input id="inom" type="text"></label><button class="btn btn-s" type="submit">Invitar</button></form>
+  <div id="imsg" class="amsg" hidden></div><ul class="normas" id="ilista" style="margin-top:16px"></ul></div>`;
+}
+async function pintaInvitados() {
+  const l = $('#ilista'); if (!l) return;
+  const { data } = await SB.from('permitidos').select('email,nombre,es_admin,creado').order('creado');
+  l.innerHTML = (data || []).map(p => `<li class="norma inv"><div><div class="ttl">${esc(p.nombre || p.email)}</div><div class="inf">${esc(p.email)}${p.es_admin ? ' · administrador' : ''}</div></div>${p.es_admin ? '' : `<button class="quitar" data-em="${esc(p.email)}">Quitar</button>`}</li>`).join('');
+  l.querySelectorAll('.quitar').forEach(b => b.addEventListener('click', async () => {
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; return; }
+    await SB.from('permitidos').delete().eq('email', b.dataset.em); pintaInvitados();
+  }));
+  const f = $('#finv'); if (f && !f.dataset.on) { f.dataset.on = 1; f.addEventListener('submit', async e => {
+    e.preventDefault(); const em = $('#iem').value.trim().toLowerCase(), m = $('#imsg');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.hidden = false; m.textContent = 'Correo no válido.'; return; }
+    const { error } = await SB.from('permitidos').insert({ email: em, nombre: $('#inom').value.trim() || null });
+    m.hidden = false; m.textContent = error ? 'No se ha podido: ' + error.message : 'Invitado: ' + em + '. Ya puede crear su cuenta en la app.';
+    if (!error) { f.reset(); pintaInvitados(); }
+  }); }
+}
+}
+</script>
+</body>
+</html>
