@@ -357,7 +357,7 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
   .plan{grid-template-columns:minmax(0,1fr)}
   .datos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav{display:none}
-  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
   .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:12px;font-weight:600;color:var(--ink-3);text-decoration:none;min-height:52px}
   .tabs a.on{color:var(--brand)}
   .vista{padding:20px 14px 100px}
@@ -367,6 +367,20 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
   .anillo svg{width:120px;height:120px}
 }
 @media (max-width:480px){.cifras{grid-template-columns:minmax(0,1fr)}.marca small{display:none}}
+
+.salir{text-decoration:none;display:inline-flex;align-items:center}
+.salir.on{background:#fff;color:var(--brand)}
+.tabs a{position:relative}
+.tabs .nsol{position:absolute;top:4px;left:calc(50% + 6px);background:#C8102E;color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 5px;line-height:16px}
+.nav a .nsol{background:#C8102E;color:#fff}
+.amsg.ok{background:#E3F4EA;color:#0F5132}
+.inv-acc{display:flex;gap:8px;flex-wrap:wrap}
+.aceptar{background:var(--brand);border:1px solid var(--brand);border-radius:8px;padding:8px 14px;color:#fff;font-weight:600;min-height:40px}
+.clave{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;color:var(--brand);font-weight:600;min-height:40px}
+.h2s{font-size:18px;margin:26px 0 10px}
+.clave-nueva{font-family:ui-monospace,Consolas,monospace;font-size:17px;user-select:all;background:var(--brand-soft);padding:2px 8px;border-radius:6px}
+.pend{text-align:center}
+.pend .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -377,9 +391,9 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
     <a href="#temario" data-sec="temario">Temario</a>
     <a href="#tests" data-sec="tests">Tests <span class="pr">Pronto</span></a>
     <a href="#examen" data-sec="examen">El examen</a>
-    <a href="#invitados" data-sec="invitados" class="solo-admin" hidden>Invitados</a>
+    <a href="#invitados" data-sec="invitados" class="solo-admin" hidden>Invitados <span class="pr nsol" hidden></span></a>
   </nav>
-  <button id="salir" class="salir" type="button" hidden>Salir</button>
+  <a id="salir" class="salir" href="#cuenta" data-sec="cuenta" hidden>Cuenta</a>
 </div></header>
 <main id="main"><div class="carga">Cargando…</div></main>
 <nav class="tabs" aria-label="Secciones" hidden>
@@ -387,6 +401,7 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
   <a href="#temario" data-sec="temario"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Temario</a>
   <a href="#tests" data-sec="tests"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</a>
   <a href="#examen" data-sec="examen"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Examen</a>
+  <a href="#invitados" data-sec="invitados" class="solo-admin" hidden><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Invitados<span class="pr nsol" hidden></span></a>
 </nav>
 <script src="supabase.js"></script>
 <script>/* ===== Apuntes: vista de estudio de una norma ===== */
@@ -762,6 +777,7 @@ function ruta() {
   else if (h.startsWith('n-')) { html = vApunte(h.slice(2)) || vTemario(); sec = 'temario'; }
   else if (h === 'tests') { html = vTests(); sec = 'tests'; }
   else if (h === 'examen') { html = vExamen(); sec = 'examen'; }
+  else if (h === 'cuenta') { html = vCuenta(); sec = 'cuenta'; }
   else if (h === 'invitados') { vInvitados().then(x => { $('#main').innerHTML = x; }); html = '<div class="carga">…</div>'; sec = 'invitados'; }
   else if (h.startsWith('ap-')) return; // anclas internas de los apuntes
   else html = vInicio();
@@ -806,38 +822,77 @@ function vAcceso(msg, modo) {
   modo = modo || 'entrar';
   document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = true);
   $('#salir').hidden = true;
-  $('#main').innerHTML = `<div class="vista acceso"><div class="panel acc">
-    <h1 class="h1">${modo === 'entrar' ? 'Entra en Rumbo a Oficial' : 'Crea tu cuenta'}</h1>
-    <p class="sub">${modo === 'entrar' ? 'Acceso solo para invitados.' : 'Solo pueden registrarse los correos invitados. Elige tu contraseña (mínimo 8 caracteres).'}</p>
+  const T = {
+    entrar: ['Entra en Rumbo a Oficial', 'Entra con tu correo y tu contraseña.', 'Entrar'],
+    registro: ['Solicita acceso', 'Crea tu cuenta. El administrador revisará tu solicitud y, cuando la acepte, podrás estudiar.', 'Solicitar acceso'],
+    olvido: ['¿Olvidaste tu contraseña?', '', '']
+  }[modo];
+  let cuerpo;
+  if (modo === 'olvido') {
+    cuerpo = `<p class="sub">Pide al administrador que te ponga una contraseña provisional. Después podrás cambiarla en <b>Cuenta</b>.</p>
+    <button class="btn btn-s ancho" type="button" id="avolver">Volver a entrar</button>`;
+  } else {
+    cuerpo = `<p class="sub">${T[1]}</p>
     <form id="facc" novalidate>
+      ${modo === 'registro' ? '<label class="campo">Nombre y apellidos<input id="anom" type="text" autocomplete="name" required></label>' : ''}
       <label class="campo">Correo<input id="aem" type="email" autocomplete="email" required></label>
       <label class="campo">Contraseña<input id="apw" type="password" autocomplete="${modo === 'entrar' ? 'current-password' : 'new-password'}" minlength="8" required></label>
       <div id="amsg" class="amsg" ${msg ? '' : 'hidden'}>${msg ? esc(msg) : ''}</div>
-      <button class="btn btn-s ancho" type="submit">${modo === 'entrar' ? 'Entrar' : 'Crear cuenta'}</button>
+      <button class="btn btn-s ancho" type="submit">${T[2]}</button>
     </form>
-    <p class="alt">${modo === 'entrar' ? '¿Primera vez? <a href="#" id="acam">Crea tu cuenta</a>' : '¿Ya tienes cuenta? <a href="#" id="acam">Entra</a>'}</p>
-  </div></div>`;
-  $('#acam').addEventListener('click', e => { e.preventDefault(); vAcceso('', modo === 'entrar' ? 'registro' : 'entrar'); });
+    <p class="alt">${modo === 'entrar' ? '¿Primera vez? <a href="#" data-m="registro">Solicita acceso</a><br><a href="#" data-m="olvido">¿Olvidaste tu contraseña?</a>' : '¿Ya tienes cuenta? <a href="#" data-m="entrar">Entra</a>'}</p>`;
+  }
+  $('#main').innerHTML = `<div class="vista acceso"><div class="panel acc"><h1 class="h1">${T[0]}</h1>${cuerpo}</div></div>`;
+  document.querySelectorAll('[data-m]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); vAcceso('', a.dataset.m); }));
+  if ($('#avolver')) $('#avolver').addEventListener('click', () => vAcceso());
+  if (!$('#facc')) return;
   $('#facc').addEventListener('submit', async e => {
     e.preventDefault();
     const em = $('#aem').value.trim().toLowerCase(), pw = $('#apw').value, out = $('#amsg'), bt = e.target.querySelector('button');
+    const nom = $('#anom') ? $('#anom').value.trim() : '';
     const dice = t => { out.hidden = false; out.textContent = t; };
+    if (modo === 'registro' && !nom) return dice('Escribe tu nombre para que el administrador sepa quién eres.');
     if (!em || pw.length < 8) return dice('Escribe tu correo y una contraseña de al menos 8 caracteres.');
     bt.disabled = true;
-    const r = modo === 'entrar' ? await SB.auth.signInWithPassword({ email: em, password: pw }) : await SB.auth.signUp({ email: em, password: pw });
+    const r = modo === 'entrar' ? await SB.auth.signInWithPassword({ email: em, password: pw })
+      : await SB.auth.signUp({ email: em, password: pw, options: { data: { nombre: nom } } });
     bt.disabled = false;
     if (r.error) {
       const m = r.error.message || '';
-      return dice(/invitado|Database error/i.test(m) ? 'Este correo no está invitado. Pide acceso al administrador.' : /Invalid login/i.test(m) ? 'Correo o contraseña incorrectos.' : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta: entra con tu contraseña.' : 'No se ha podido: ' + m);
+      return dice(/Invalid login/i.test(m) ? 'Correo o contraseña incorrectos.' : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta: entra con tu contraseña.' : /rate limit/i.test(m) ? 'Demasiados intentos. Espera unos minutos.' : 'No se ha podido: ' + m);
     }
-    if (!r.data.session) return dice('Cuenta creada. Revisa tu correo para confirmarla y después entra.');
+    if (!r.data.session) return dice('Cuenta creada. Ya puedes entrar con tu correo y tu contraseña.');
   });
 }
-async function arrancar(session) {
+function vPendiente(haySolicitud) {
+  document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = true);
+  $('#salir').hidden = true;
+  $('#main').innerHTML = `<div class="vista acceso"><div class="panel acc pend">
+    <h1 class="h1">${haySolicitud ? 'Solicitud enviada' : 'Sin acceso'}</h1>
+    <p class="sub">${haySolicitud ? 'El administrador tiene que aceptar tu solicitud. Cuando lo haga, entra de nuevo y tendrás el temario.' : 'Tu cuenta no tiene acceso al temario. Puedes volver a solicitarlo.'}</p>
+    <p class="sub" style="margin:0">${esc(USR.email)}</p>
+    <div id="pmsg" class="amsg" hidden></div>
+    ${haySolicitud ? '<button class="btn btn-s ancho" id="pcomp" type="button">Comprobar de nuevo</button>' : '<button class="btn btn-s ancho" id="ppedir" type="button">Solicitar acceso</button>'}
+    <p class="alt"><a href="#" id="psalir">Salir</a></p>
+  </div></div>`;
+  $('#psalir').addEventListener('click', e => { e.preventDefault(); salir(); });
+  if ($('#pcomp')) $('#pcomp').addEventListener('click', () => arrancar({ user: USR }, true));
+  if ($('#ppedir')) $('#ppedir').addEventListener('click', async () => {
+    const { error } = await SB.rpc('solicitar_acceso', { p_nombre: (USR.user_metadata || {}).nombre || null });
+    if (error) { const m = $('#pmsg'); m.hidden = false; m.textContent = 'No se ha podido: ' + error.message; return; }
+    vPendiente(true);
+  });
+}
+async function arrancar(session, comprobando) {
   USR = session.user;
   $('#main').innerHTML = '<div class="carga">Cargando el temario…</div>';
   const { data, error } = await SB.from('contenido').select('version,datos').eq('id', 'oficial').maybeSingle();
-  if (error || !data) { await SB.auth.signOut(); return vAcceso('Tu cuenta no tiene acceso al temario. Pide acceso al administrador.'); }
+  if (error || !data) {
+    const s = await SB.from('solicitudes').select('user_id').eq('user_id', USR.id).maybeSingle();
+    vPendiente(!!s.data);
+    if (comprobando && s.data) { const m = $('#pmsg'); m.hidden = false; m.textContent = 'Todavía está pendiente.'; }
+    return;
+  }
   const me = await SB.from('permitidos').select('es_admin,nombre').eq('email', USR.email.toLowerCase()).maybeSingle();
   ADMIN = !!(me.data && me.data.es_admin);
   document.querySelectorAll('.solo-admin').forEach(x => x.hidden = !ADMIN);
@@ -847,31 +902,98 @@ async function arrancar(session) {
   document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = false);
   $('#salir').hidden = false;
   ruta();
+  if (ADMIN) contarSolicitudes();
+}
+async function contarSolicitudes() {
+  const { count } = await SB.from('solicitudes').select('user_id', { count: 'exact', head: true });
+  document.querySelectorAll('.nsol').forEach(x => { x.hidden = !count; x.textContent = count || ''; });
 }
 async function salir() {
   await subirProgreso();
   Object.keys(progresoLocal()).forEach(k => localStorage.removeItem(k));
-  D = null; USR = null; await SB.auth.signOut(); vAcceso();
+  D = null; USR = null; ADMIN = false; await SB.auth.signOut(); vAcceso();
 }
-$('#salir').addEventListener('click', salir);
 let arrancado = false;
 SB.auth.onAuthStateChange((ev, session) => {
-  if (session && !arrancado) { arrancado = true; arrancar(session); }
-  if (!session) { arrancado = false; if (ev !== 'INITIAL_SESSION' || !D) vAcceso(); }
+  // fuera del aviso de Supabase: llamar a la base de datos aquí dentro puede bloquear la carga
+  setTimeout(() => {
+    if (session && !arrancado) { arrancado = true; arrancar(session); }
+    if (!session) { arrancado = false; if (ev !== 'INITIAL_SESSION' || !D) vAcceso(); }
+  }, 0);
 });
+
+/* --- cuenta: cambiar contraseña y salir --- */
+function vCuenta() {
+  setTimeout(() => {
+    $('#csalir').addEventListener('click', salir);
+    $('#fclave').addEventListener('submit', async e => {
+      e.preventDefault();
+      const a = $('#cpw1').value, b = $('#cpw2').value, m = $('#cmsg');
+      const dice = (t, ok) => { m.hidden = false; m.textContent = t; m.classList.toggle('ok', !!ok); };
+      if (a.length < 8) return dice('La contraseña debe tener al menos 8 caracteres.');
+      if (a !== b) return dice('Las dos contraseñas no coinciden.');
+      const { error } = await SB.auth.updateUser({ password: a });
+      if (error) return dice(/different from the old/i.test(error.message) ? 'Es la misma que ya tenías.' : 'No se ha podido: ' + error.message);
+      e.target.reset(); dice('Contraseña cambiada.', true);
+    });
+  }, 0);
+  return `<div class="vista"><h1 class="h1">Tu cuenta</h1><p class="sub">${esc(USR.email)}</p>
+  <form id="fclave" class="panel" style="max-width:460px">
+    <h2 class="h2s" style="margin-top:0">Cambiar contraseña</h2>
+    <label class="campo">Nueva contraseña<input id="cpw1" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label class="campo">Repítela<input id="cpw2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <div id="cmsg" class="amsg" hidden></div>
+    <button class="btn btn-s" type="submit">Guardar contraseña</button>
+  </form>
+  <button class="btn" id="csalir" type="button" style="margin-top:18px">Salir de la cuenta</button></div>`;
+}
 
 /* --- invitados (solo administrador) --- */
 async function vInvitados() {
   if (!ADMIN) return vInicio();
   setTimeout(pintaInvitados, 0);
-  return `<div class="vista"><h1 class="h1">Invitados</h1><p class="sub">Solo estos correos pueden crear cuenta y estudiar. Después, cada invitado entra en la app, pulsa «Crea tu cuenta» y elige su contraseña.</p>
+  return `<div class="vista"><h1 class="h1">Invitados</h1><p class="sub">Pasa el enlace de la app a quien quieras: pulsa «Solicita acceso» y te aparece aquí para aceptarlo o rechazarlo. También puedes invitar directamente un correo.</p>
+  <h2 class="h2s">Solicitudes pendientes</h2><div id="smsg" class="amsg" hidden></div><ul class="normas" id="slista"></ul>
+  <h2 class="h2s">Invitar un correo</h2>
   <form id="finv" class="panel inv-form"><label class="campo">Correo<input id="iem" type="email" required></label><label class="campo">Nombre<input id="inom" type="text"></label><button class="btn btn-s" type="submit">Invitar</button></form>
-  <div id="imsg" class="amsg" hidden></div><ul class="normas" id="ilista" style="margin-top:16px"></ul></div>`;
+  <div id="imsg" class="amsg" hidden></div>
+  <h2 class="h2s">Con acceso</h2><ul class="normas" id="ilista"></ul></div>`;
+}
+function claveProvisional() {
+  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint32Array(8));
+  return 'Rumbo-' + Array.from(r, n => a[n % a.length]).join('');
 }
 async function pintaInvitados() {
-  const l = $('#ilista'); if (!l) return;
-  const { data } = await SB.from('permitidos').select('email,nombre,es_admin,creado').order('creado');
-  l.innerHTML = (data || []).map(p => `<li class="norma inv"><div><div class="ttl">${esc(p.nombre || p.email)}</div><div class="inf">${esc(p.email)}${p.es_admin ? ' · administrador' : ''}</div></div>${p.es_admin ? '' : `<button class="quitar" data-em="${esc(p.email)}">Quitar</button>`}</li>`).join('');
+  const l = $('#ilista'), sl = $('#slista'); if (!l) return;
+  const fecha = d => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  const [{ data }, { data: sol }] = await Promise.all([
+    SB.from('permitidos').select('email,nombre,es_admin,creado').order('creado'),
+    SB.from('solicitudes').select('user_id,email,nombre,creado').order('creado')
+  ]);
+  sl.innerHTML = (sol || []).length ? sol.map(s => `<li class="norma inv"><div><div class="ttl">${esc(s.nombre || s.email)}</div><div class="inf">${esc(s.email)} · ${fecha(s.creado)}</div></div><div class="inv-acc"><button class="aceptar" data-u="${s.user_id}">Aceptar</button><button class="quitar rechazar" data-u="${s.user_id}">Rechazar</button></div></li>`).join('')
+    : '<li class="norma"><div class="inf">No hay solicitudes pendientes.</div></li>';
+  document.querySelectorAll('.nsol').forEach(x => { x.hidden = !(sol || []).length; x.textContent = (sol || []).length || ''; });
+  const sm = $('#smsg'), aviso = (t, ok) => { sm.hidden = false; sm.textContent = t; sm.classList.toggle('ok', !!ok); };
+  sl.querySelectorAll('.aceptar').forEach(b => b.addEventListener('click', async () => {
+    b.disabled = true; const { error } = await SB.rpc('aceptar_solicitud', { p_user: b.dataset.u });
+    if (error) { b.disabled = false; return aviso('No se ha podido: ' + error.message); }
+    aviso('Aceptado. Ya puede entrar con su correo y su contraseña.', true); pintaInvitados();
+  }));
+  sl.querySelectorAll('.rechazar').forEach(b => b.addEventListener('click', async () => {
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; return; }
+    b.disabled = true; const { error } = await SB.rpc('rechazar_solicitud', { p_user: b.dataset.u });
+    if (error) { b.disabled = false; return aviso('No se ha podido: ' + error.message); }
+    aviso('Solicitud rechazada y cuenta borrada.', true); pintaInvitados();
+  }));
+  l.innerHTML = (data || []).map(p => `<li class="norma inv"><div><div class="ttl">${esc(p.nombre || p.email)}</div><div class="inf">${esc(p.email)}${p.es_admin ? ' · administrador' : ''}</div><div class="inf cnueva" hidden></div></div><div class="inv-acc">${p.es_admin ? '' : `<button class="clave" data-em="${esc(p.email)}">Nueva contraseña</button><button class="quitar" data-em="${esc(p.email)}">Quitar</button>`}</div></li>`).join('');
+  l.querySelectorAll('.clave').forEach(b => b.addEventListener('click', async () => {
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Poner una provisional?'; return; }
+    const c = claveProvisional(), out = b.closest('li').querySelector('.cnueva');
+    b.disabled = true; const { error } = await SB.rpc('restablecer_clave', { p_email: b.dataset.em, p_clave: c });
+    b.disabled = false; b.dataset.ok = ''; b.textContent = 'Nueva contraseña'; out.hidden = false;
+    out.innerHTML = error ? 'No se ha podido: ' + esc(/aún no ha creado/.test(error.message) ? 'todavía no ha creado su cuenta.' : error.message)
+      : 'Contraseña provisional: <span class="clave-nueva">' + c + '</span> · pásasela; luego puede cambiarla en Cuenta.';
+  }));
   l.querySelectorAll('.quitar').forEach(b => b.addEventListener('click', async () => {
     if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; return; }
     await SB.from('permitidos').delete().eq('email', b.dataset.em); pintaInvitados();
@@ -880,7 +1002,7 @@ async function pintaInvitados() {
     e.preventDefault(); const em = $('#iem').value.trim().toLowerCase(), m = $('#imsg');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.hidden = false; m.textContent = 'Correo no válido.'; return; }
     const { error } = await SB.from('permitidos').insert({ email: em, nombre: $('#inom').value.trim() || null });
-    m.hidden = false; m.textContent = error ? 'No se ha podido: ' + error.message : 'Invitado: ' + em + '. Ya puede crear su cuenta en la app.';
+    m.hidden = false; m.textContent = error ? 'No se ha podido: ' + error.message : 'Invitado: ' + em + '. Pásale el enlace: al pulsar «Solicita acceso» con ese correo entrará directamente.';
     if (!error) { f.reset(); pintaInvitados(); }
   }); }
 }
