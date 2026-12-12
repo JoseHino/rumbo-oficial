@@ -515,7 +515,7 @@ AP.html = function (a, temaTitulo) {
     <div class="ap-meta">
       <span class="ap-chip">Entra: <b>${AP.esc(a.entra)}</b></span>
       <span class="ap-chip">${AP.ICON.reloj}${a.minutos} min de lectura</span>
-      <a class="ap-chip ap-link" href="${a.boe}" target="_blank" rel="noopener">${AP.ICON.boe}Texto en el BOE</a>
+      ${a.boe ? `<a class="ap-chip ap-link" href="${a.boe}" target="_blank" rel="noopener">${AP.ICON.boe}${/boe\.es/.test(a.boe) ? 'Texto en el BOE' : 'Texto oficial'}</a>` : ''}
     </div>
     <div class="ap-ver">${AP.esc(a.version)}</div>
     <div class="ap-ayuda"><b>Cómo estudiar estos apuntes:</b> léelos una vez enteros; después activa el <b>Modo repaso</b> (arriba), que tapa las palabras clave, y ve destapándolas para comprobar si las recuerdas. Al terminar cada apartado, contesta el «¿Lo has pillado?» y márcalo como estudiado.</div>
