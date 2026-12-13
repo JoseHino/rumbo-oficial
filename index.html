@@ -824,7 +824,7 @@ function vAcceso(msg, modo) {
   $('#salir').hidden = true;
   const T = {
     entrar: ['Entra en Rumbo a Oficial', 'Entra con tu correo y tu contraseña.', 'Entrar'],
-    registro: ['Solicita acceso', 'Crea tu cuenta. El administrador revisará tu solicitud y, cuando la acepte, podrás estudiar.', 'Solicitar acceso'],
+    registro: ['Solicita acceso', 'Escribe tu nombre y tu correo. Cuando el administrador acepte tu solicitud, entrarás directamente desde este dispositivo, sin contraseña.', 'Solicitar acceso'],
     olvido: ['¿Olvidaste tu contraseña?', '', '']
   }[modo];
   let cuerpo;
@@ -836,7 +836,7 @@ function vAcceso(msg, modo) {
     <form id="facc" novalidate>
       ${modo === 'registro' ? '<label class="campo">Nombre y apellidos<input id="anom" type="text" autocomplete="name" required></label>' : ''}
       <label class="campo">Correo<input id="aem" type="email" autocomplete="email" required></label>
-      <label class="campo">Contraseña<input id="apw" type="password" autocomplete="${modo === 'entrar' ? 'current-password' : 'new-password'}" minlength="8" required></label>
+      ${modo === 'registro' ? '' : '<label class="campo">Contraseña<input id="apw" type="password" autocomplete="current-password" minlength="8" required></label>'}
       <div id="amsg" class="amsg" ${msg ? '' : 'hidden'}>${msg ? esc(msg) : ''}</div>
       <button class="btn btn-s ancho" type="submit">${T[2]}</button>
     </form>
@@ -848,35 +848,48 @@ function vAcceso(msg, modo) {
   if (!$('#facc')) return;
   $('#facc').addEventListener('submit', async e => {
     e.preventDefault();
-    const em = $('#aem').value.trim().toLowerCase(), pw = $('#apw').value, out = $('#amsg'), bt = e.target.querySelector('button');
+    const em = $('#aem').value.trim().toLowerCase(), pw = $('#apw') ? $('#apw').value : '', out = $('#amsg'), bt = e.target.querySelector('button');
     const nom = $('#anom') ? $('#anom').value.trim() : '';
     const dice = t => { out.hidden = false; out.textContent = t; };
     if (modo === 'registro' && !nom) return dice('Escribe tu nombre para que el administrador sepa quién eres.');
-    if (!em || pw.length < 8) return dice('Escribe tu correo y una contraseña de al menos 8 caracteres.');
+    if (modo === 'registro' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return dice('Escribe un correo válido.');
+    if (modo === 'entrar' && (!em || pw.length < 8)) return dice('Escribe tu correo y una contraseña de al menos 8 caracteres.');
     bt.disabled = true;
     const r = modo === 'entrar' ? await SB.auth.signInWithPassword({ email: em, password: pw })
-      : await SB.auth.signUp({ email: em, password: pw, options: { data: { nombre: nom } } });
+      : await SB.auth.signInAnonymously({ options: { data: { nombre: nom, email_contacto: em } } });
     bt.disabled = false;
     if (r.error) {
       const m = r.error.message || '';
-      return dice(/Invalid login/i.test(m) ? 'Correo o contraseña incorrectos.' : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta: entra con tu contraseña.' : /rate limit/i.test(m) ? 'Demasiados intentos. Espera unos minutos.' : 'No se ha podido: ' + m);
+      return dice(/Invalid login/i.test(m) ? 'Correo o contraseña incorrectos. Si pediste acceso sin contraseña, entra desde el mismo dispositivo en el que lo pediste.' : /anonymous/i.test(m) ? 'Ahora mismo no se pueden enviar solicitudes. Avisa al administrador.' : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta: entra con tu contraseña.' : /rate limit/i.test(m) ? 'Demasiados intentos. Espera unos minutos.' : 'No se ha podido: ' + m);
     }
     if (!r.data.session) return dice('Cuenta creada. Ya puedes entrar con tu correo y tu contraseña.');
   });
 }
+const correoDe = u => u.email || (u.user_metadata || {}).email_contacto || '';
+let sondeo = null;
+function pararSondeo() { if (sondeo) { clearInterval(sondeo); sondeo = null; } }
+async function yaTengoAcceso() {
+  const { count, error } = await SB.from('contenido').select('id', { count: 'exact', head: true }).eq('id', 'oficial');
+  return !error && count > 0;
+}
 function vPendiente(haySolicitud) {
+  pararSondeo();
   document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = true);
   $('#salir').hidden = true;
   $('#main').innerHTML = `<div class="vista acceso"><div class="panel acc pend">
     <h1 class="h1">${haySolicitud ? 'Solicitud enviada' : 'Sin acceso'}</h1>
-    <p class="sub">${haySolicitud ? 'El administrador tiene que aceptar tu solicitud. Cuando lo haga, entra de nuevo y tendrás el temario.' : 'Tu cuenta no tiene acceso al temario. Puedes volver a solicitarlo.'}</p>
-    <p class="sub" style="margin:0">${esc(USR.email)}</p>
+    <p class="sub">${haySolicitud ? 'El administrador tiene que aceptar tu solicitud. Deja esta página abierta o vuelve más tarde desde este mismo dispositivo: en cuanto la acepte, entrarás directamente.' : 'Tu cuenta no tiene acceso al temario. Puedes volver a solicitarlo.'}</p>
+    <p class="sub" style="margin:0">${esc(correoDe(USR))}</p>
     <div id="pmsg" class="amsg" hidden></div>
     ${haySolicitud ? '<button class="btn btn-s ancho" id="pcomp" type="button">Comprobar de nuevo</button>' : '<button class="btn btn-s ancho" id="ppedir" type="button">Solicitar acceso</button>'}
     <p class="alt"><a href="#" id="psalir">Salir</a></p>
   </div></div>`;
   $('#psalir').addEventListener('click', e => { e.preventDefault(); salir(); });
   if ($('#pcomp')) $('#pcomp').addEventListener('click', () => arrancar({ user: USR }, true));
+  if (haySolicitud) sondeo = setInterval(async () => {
+    if (document.visibilityState !== 'visible' || !USR) return;
+    if (await yaTengoAcceso()) { pararSondeo(); arrancar({ user: USR }); }
+  }, 15000);
   if ($('#ppedir')) $('#ppedir').addEventListener('click', async () => {
     const { error } = await SB.rpc('solicitar_acceso', { p_nombre: (USR.user_metadata || {}).nombre || null });
     if (error) { const m = $('#pmsg'); m.hidden = false; m.textContent = 'No se ha podido: ' + error.message; return; }
@@ -893,7 +906,8 @@ async function arrancar(session, comprobando) {
     if (comprobando && s.data) { const m = $('#pmsg'); m.hidden = false; m.textContent = 'Todavía está pendiente.'; }
     return;
   }
-  const me = await SB.from('permitidos').select('es_admin,nombre').eq('email', USR.email.toLowerCase()).maybeSingle();
+  pararSondeo();
+  const me = USR.email ? await SB.from('permitidos').select('es_admin,nombre').eq('email', USR.email.toLowerCase()).maybeSingle() : { data: null };
   ADMIN = !!(me.data && me.data.es_admin);
   document.querySelectorAll('.solo-admin').forEach(x => x.hidden = !ADMIN);
   await bajarProgreso();
@@ -909,6 +923,7 @@ async function contarSolicitudes() {
   document.querySelectorAll('.nsol').forEach(x => { x.hidden = !count; x.textContent = count || ''; });
 }
 async function salir() {
+  pararSondeo();
   await subirProgreso();
   Object.keys(progresoLocal()).forEach(k => localStorage.removeItem(k));
   D = null; USR = null; ADMIN = false; await SB.auth.signOut(); vAcceso();
@@ -924,8 +939,14 @@ SB.auth.onAuthStateChange((ev, session) => {
 
 /* --- cuenta: cambiar contraseña y salir --- */
 function vCuenta() {
+  const anonimo = !!USR.is_anonymous;
   setTimeout(() => {
-    $('#csalir').addEventListener('click', salir);
+    $('#csalir').addEventListener('click', e => {
+      const b = e.currentTarget;
+      if (anonimo && b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Si sales tendrás que volver a pedir acceso. Pulsa otra vez para salir'; return; }
+      salir();
+    });
+    if (anonimo) return;
     $('#fclave').addEventListener('submit', async e => {
       e.preventDefault();
       const a = $('#cpw1').value, b = $('#cpw2').value, m = $('#cmsg');
@@ -937,6 +958,9 @@ function vCuenta() {
       e.target.reset(); dice('Contraseña cambiada.', true);
     });
   }, 0);
+  if (anonimo) return `<div class="vista"><h1 class="h1">Tu cuenta</h1><p class="sub">${esc(correoDe(USR))}</p>
+  <div class="panel" style="max-width:460px"><p class="sub" style="margin:0">Entras sin contraseña: tu acceso está guardado en este dispositivo y navegador. Para estudiar en otro, abre allí la app, pulsa «Solicita acceso» y el administrador lo aceptará.</p></div>
+  <button class="btn" id="csalir" type="button" style="margin-top:18px">Salir de la cuenta</button></div>`;
   return `<div class="vista"><h1 class="h1">Tu cuenta</h1><p class="sub">${esc(USR.email)}</p>
   <form id="fclave" class="panel" style="max-width:460px">
     <h2 class="h2s" style="margin-top:0">Cambiar contraseña</h2>
@@ -977,7 +1001,7 @@ async function pintaInvitados() {
   sl.querySelectorAll('.aceptar').forEach(b => b.addEventListener('click', async () => {
     b.disabled = true; const { error } = await SB.rpc('aceptar_solicitud', { p_user: b.dataset.u });
     if (error) { b.disabled = false; return aviso('No se ha podido: ' + error.message); }
-    aviso('Aceptado. Ya puede entrar con su correo y su contraseña.', true); pintaInvitados();
+    aviso('Aceptado. Ya puede estudiar: se le abre solo en el dispositivo desde el que lo pidió.', true); pintaInvitados();
   }));
   sl.querySelectorAll('.rechazar').forEach(b => b.addEventListener('click', async () => {
     if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; return; }
