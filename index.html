@@ -211,6 +211,41 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3
 .ix-partes a{font-size:13.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:2px 10px;border-radius:999px;text-decoration:none}
 .ix-t li.curso em{background:var(--brand-soft);color:var(--brand)}
 
+/* ===== Exámenes: lo que ha caído, marcado en los apuntes ===== */
+:root{--ex:#A3213A;--ex-soft:#FCECEF;--ex-line:#E9B7C1}
+mark.ex{background:var(--ex-soft);color:inherit;border-bottom:2px solid var(--ex);border-radius:3px;padding:0 2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ex::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ex);margin-left:4px;vertical-align:.25em}
+.ap-ex{background:var(--ex-soft);border-color:var(--ex)}
+.ap-ex .ap-call-h{color:var(--ex);flex-wrap:wrap}
+.ex-n{font:inherit;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ex);background:#fff;border:1px solid var(--ex-line);border-radius:999px;padding:1px 9px;margin-left:2px}
+.ex-n:hover{background:var(--ex);color:#fff}
+.ap-ex-chip{margin-left:auto;align-self:center;font-size:12.5px;font-weight:700;color:var(--ex);background:var(--ex-soft);border:1px solid var(--ex-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ap-chip-ex{background:var(--ex-soft);color:var(--ex);font-weight:600}
+.ap-toc-ex{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--ex);color:#fff;font-style:normal;font-size:11px;font-weight:700;vertical-align:1px}
+.ap-pqs{border:1px solid var(--ex-line);border-radius:12px;padding:14px 16px 6px;margin:8px 0 16px;background:#fff}
+.ap-pqs-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ex);margin-bottom:10px}
+.ap-pqs-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-pq{padding:12px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:120px;border-radius:8px}
+.ap-pq:first-of-type{border-top:0;padding-top:0}
+.ap-pq.flash{animation:pqflash 1.6s ease-out}
+@keyframes pqflash{0%{background:var(--ex-soft);box-shadow:0 0 0 6px var(--ex-soft)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.ap-pq-tag{font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+.ap-pq-q{margin:0 0 10px;font-weight:600}
+.ap-pq-ops{display:grid;gap:6px}
+.ap-pq-ops button{display:flex;gap:10px;text-align:left;align-items:flex-start;background:var(--surface-2);border:1px solid transparent;border-radius:8px;padding:8px 12px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.ap-pq-ops button b{flex:none;color:var(--ink-3)}
+.ap-pq-ops button:hover{border-color:var(--rule);background:#fff}
+.ap-pq.resp .ap-pq-ops button{cursor:default}
+.ap-pq-ops button.elegida{background:#FBE3E3;border-color:var(--bad)}
+.ap-pq-ops button.correcta{background:var(--ok-soft);border-color:var(--ok)}
+.ap-pq-ops button.correcta b{color:var(--ok)}
+.ap-pq-e{display:none;margin-top:10px;font-size:15.5px;color:var(--ink-2)}
+.ap-pq.resp .ap-pq-e{display:block}
+.ap-pq-e p{margin:0 0 6px}
+.ap-pq-duda{background:var(--warn-soft);border-radius:8px;padding:8px 12px;color:var(--warn)}
+@media (max-width:640px){.ap-ex-chip{display:none}}
+.ap-pqs-h+.ap-pq{border-top:0;padding-top:0}
+
 /* ===== Rumbo a Oficial · estructura de la app =====
    VOICE: herramienta de estudio seria, clara y tranquila; nada de adornos.
    IDEA: un cuaderno de preparación con su hoja de ruta: 31 temas que se van completando.
@@ -381,6 +416,89 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
 .clave-nueva{font-family:ui-monospace,Consolas,monospace;font-size:17px;user-select:all;background:var(--brand-soft);padding:2px 8px;border-radius:6px}
 .pend{text-align:center}
 .pend .btn{margin-top:10px}
+
+/* ===== Tests y simulacros ===== */
+.etq.ex{background:#FCECEF;color:#A3213A}
+.t-tema-btn{margin:0 0 18px}
+.t-exam{display:flex;flex-direction:column;gap:14px}
+.t-exam-h{display:flex;gap:14px;align-items:flex-start}
+.t-exam-h .ico{width:46px;height:46px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.t-exam-h h3{margin:0;font-size:20px}
+.t-exam-h .sub{margin:2px 0 0;font-size:15px}
+.t-exam-d{display:flex;flex-wrap:wrap;gap:8px}
+.t-exam-d span{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink-2)}
+.t-exam-d b{color:var(--ink)}
+.t-exam-r{margin:0;color:var(--ink-2);font-size:15px}
+.t-exam-b{display:flex;flex-wrap:wrap;gap:10px}
+.t-btn2{border:1px solid var(--rule)}
+.t-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t-tema{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+a.t-tema:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
+.t-tema .num{flex:none;width:38px;height:38px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center}
+.t-tema b{display:block;font-size:15px;line-height:1.3}
+.t-tema small{color:var(--ink-3);font-size:13px}
+.t-tema.off{opacity:.55}
+.t-vista{max-width:820px}
+.t-cab{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.t-h1{font-size:clamp(22px,3vw,28px);margin:0}
+.t-reloj{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:6px 14px}
+.t-reloj.poco{color:#C8102E;border-color:#E9B7C1;background:#FCECEF}
+.t-marc{display:flex;gap:8px;font-size:14px;font-weight:700}
+.t-marc span{border-radius:999px;padding:4px 12px}
+.t-marc .b{background:var(--ok-soft);color:var(--ok)}
+.t-marc .m{background:#FBE3E3;color:#C8102E}
+.t-prog{display:flex;justify-content:space-between;color:var(--ink-2);font-size:14.5px;margin-top:14px}
+.t-q{margin-top:16px}
+.t-tag{font-size:13px;font-weight:700;color:var(--ink-3);margin-bottom:6px}
+.t-enun{font-size:18px;font-weight:600;margin:0 0 14px;line-height:1.45}
+.t-ops{display:grid;gap:8px}
+.t-ops button{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface-2);border:1.5px solid transparent;border-radius:10px;padding:11px 14px;line-height:1.45;color:var(--ink);font-size:16px}
+.t-ops button b{flex:none;color:var(--ink-3)}
+.t-ops button:not(:disabled):hover{background:#fff;border-color:var(--rule)}
+.t-ops button:disabled{cursor:default}
+.t-ops button.marcada{background:var(--brand-soft);border-color:var(--brand)}
+.t-ops button.marcada b{color:var(--brand)}
+.t-ops button.correcta{background:var(--ok-soft);border-color:var(--ok)}
+.t-ops button.correcta b{color:var(--ok)}
+.t-ops button.elegida{background:#FBE3E3;border-color:#C8102E}
+.t-fb{margin-top:14px;font-weight:700}
+.t-fb.bien{color:var(--ok)}.t-fb.mal{color:#C8102E}
+.t-expl{margin-top:8px;color:var(--ink-2);font-size:15.5px}
+.t-expl p{margin:0 0 8px}
+.t-ap{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none}
+.t-ap svg.i{width:17px;height:17px}
+.t-ap:hover{text-decoration:underline}
+.t-nota-b{margin:12px 0 0;font-size:13.5px;color:var(--ink-3)}
+.t-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.t-nav .btn{border:1px solid var(--rule)}
+.t-nav .btn-s{border-color:transparent}
+.t-nav .btn:disabled{opacity:.45;cursor:default}
+.t-entregar{margin-left:auto;background:#A3213A;color:#fff}
+.t-entregar:hover{background:#861A2F}
+.t-pal{margin-top:18px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+.t-pal summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+.t-pal-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:12px}
+.t-pal-g button{height:36px;border-radius:8px;border:1px solid var(--rule);background:#fff;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.t-pal-g button.r{background:var(--brand-soft);border-color:#B9C9E2;color:var(--brand);font-weight:700}
+.t-pal-g button.on{outline:2px solid var(--brand);outline-offset:1px}
+.t-res{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.t-res-n{display:flex;align-items:center;gap:14px}
+.t-res-n b{font-size:52px;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.t-res-n span{color:var(--ink-2);font-size:14.5px;line-height:1.35}
+.t-res-d{display:flex;flex-wrap:wrap;gap:8px}
+.t-res-d span{background:var(--surface-2);border-radius:999px;padding:5px 13px;font-size:14.5px}
+.t-res-d .b{background:var(--ok-soft);color:var(--ok)}
+.t-res-d .m{background:#FBE3E3;color:#C8102E}
+.t-res>.sub{flex-basis:100%}
+.t-tabla td+td,.t-tabla th+th{text-align:center;width:70px}
+.t-filtro{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.t-filtro button{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14.5px;color:var(--ink-2)}
+.t-filtro button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.t-rev{margin-bottom:12px;border-left:4px solid var(--rule)}
+.t-rev.bien{border-left-color:var(--ok)}.t-rev.mal{border-left-color:#C8102E}.t-rev.blanco{border-left-color:var(--ink-3)}
+.ap-sec.flash{animation:pqflash 1.6s ease-out}
+@media (max-width:900px){.t-temas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.t-temas{grid-template-columns:minmax(0,1fr)}.t-entregar{margin-left:0}.t-res-n b{font-size:42px}}
 </style>
 </head>
 <body>
@@ -389,7 +507,7 @@ a.tarjeta:hover{border-color:#B9C9E2;box-shadow:0 6px 20px rgba(11,78,162,.08)}
   <nav class="nav" aria-label="Secciones" hidden>
     <a href="#inicio" data-sec="inicio">Inicio</a>
     <a href="#temario" data-sec="temario">Temario</a>
-    <a href="#tests" data-sec="tests">Tests <span class="pr">Pronto</span></a>
+    <a href="#tests" data-sec="tests">Tests</a>
     <a href="#examen" data-sec="examen">El examen</a>
     <a href="#invitados" data-sec="invitados" class="solo-admin" hidden>Invitados <span class="pr nsol" hidden></span></a>
   </nav>
@@ -429,7 +547,15 @@ AP.ICON = {
   persona: I('<circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>'),
   escudo: I('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
   edificio: I('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/>'),
-  ciudad: I('<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>')
+  ciudad: I('<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>'),
+  examen: I('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>')
+};
+// Preguntas de examen (las pone la app al cargar el temario): AP.PREG[id] y AP.EXAM[id]
+AP.PREG = {}; AP.EXAM = {};
+AP.etq = id => { const p = AP.PREG[id]; if (!p) return ''; const e = AP.EXAM[p.ex]; return (e ? e.corto || e.titulo : 'Práctica') + (p.n ? ' · P. ' + p.n : ''); };
+AP.pregCard = id => {
+  const p = AP.PREG[id]; if (!p) return '';
+  return `<div class="ap-pq" id="pq-${id}" data-q="${id}" data-ok="${p.ok}"><div class="ap-pq-tag">${AP.esc(AP.etq(id))}</div><p class="ap-pq-q">${AP.esc(p.q)}</p><div class="ap-pq-ops">${p.ops.map((o, i) => `<button type="button" data-act="pq" data-i="${i}"><b>${'abcd'[i]})</b><span>${AP.esc(o)}</span></button>`).join('')}</div><div class="ap-pq-e"><p>${p.expl}</p>${p.duda ? `<p class="ap-pq-duda"><b>Ojo con la plantilla:</b> ${p.duda}</p>` : ''}</div></div>`;
 };
 AP.uid = 0;
 AP.bloque = function (b) {
@@ -451,6 +577,7 @@ AP.bloque = function (b) {
     case 'svg': return `<figure class="ap-fig ap-info rv"><figcaption>${b.titulo}</figcaption>${(AP.INFO[b.svg] || (() => ''))()}${b.pie ? `<p class="ap-pie">${b.pie}</p>` : ''}</figure>`;
     case 'flip': return `<div class="ap-flips rv">${b.t.map(([a, z]) => `<button type="button" class="ap-flip" data-act="flip"><span class="ap-flip-in"><span class="ap-flip-a">${a}<i>${AP.ICON.giro}Toca para ver</i></span><span class="ap-flip-z"><span>${z}</span></span></span></button>`).join('')}</div>`;
     case 'clasifica': return `<div class="ap-cla rv" id="${id}" data-n="${b.items.length}"><div class="ap-cla-h"><div><span class="ap-cla-k">Ponte a prueba</span><h4>${b.titulo}</h4></div><div class="ap-cla-score"><b>0</b> / ${b.items.length}</div></div><ul>${b.items.map(([t, c]) => `<li data-c="${c}"><span class="ap-cla-t">${t}</span><span class="ap-cla-bs">${b.cats.map((n, j) => `<button type="button" data-act="cla" data-j="${j}">${n}</button>`).join('')}</span></li>`).join('')}</ul><button type="button" class="ap-mini" data-act="cla-reset">Volver a empezar</button></div>`;
+    case 'examen': return `<aside class="ap-call ap-ex rv"><div class="ap-call-h">${AP.ICON.examen}<span>Ha caído en examen</span>${(b.q || []).map(id => `<button type="button" class="ex-n" data-act="irpq" data-q="${id}">${AP.esc(AP.etq(id))}</button>`).join('')}</div><p>${b.t}</p></aside>`;
     case 'vf': return `<div class="ap-vf rv"><div class="ap-vf-h">${AP.ICON.ok}<span>¿Lo has pillado?</span></div>${b.t.map(([s, a, e]) => `<div class="ap-vf-q" data-a="${a ? 1 : 0}"><p>${s}</p><div class="ap-vf-bs"><button type="button" data-act="vf" data-v="1">Verdadero</button><button type="button" data-act="vf" data-v="0">Falso</button></div><p class="ap-vf-e">${e}</p></div>`).join('')}</div>`;
     default: return '';
   }
@@ -505,8 +632,10 @@ AP.INFO.garantias = () => `<svg class="ap-svg" viewBox="0 0 760 330" role="img" 
 
 AP.html = function (a, temaTitulo) {
   AP.uid = 0;
-  const toc = a.secciones.map((s, i) => `<li><a href="#ap-${s.id}" data-ap="${s.id}"><span class="ap-toc-n">${i + 1}</span><span class="ap-toc-t">${s.h}</span><span class="ap-toc-ok">${AP.ICON.ok}</span></a></li>`).join('');
-  const secs = a.secciones.map((s, i) => `<section class="ap-sec" id="ap-${s.id}" data-sec="${s.id}"><h2><span class="ap-n">${i + 1}</span>${s.h}</h2>${s.b.map(AP.bloque).join('')}<div class="ap-sec-pie"><button type="button" class="ap-hecho" data-act="hecho">${AP.ICON.ok}<span>Marcar como estudiado</span></button></div></section>`).join('');
+  const nex = s => (s.ex || []).length;
+  const totEx = a.secciones.reduce((m, s) => m + nex(s), 0);
+  const toc = a.secciones.map((s, i) => `<li><a href="#ap-${s.id}" data-ap="${s.id}"><span class="ap-toc-n">${i + 1}</span><span class="ap-toc-t">${s.h}${nex(s) ? `<i class="ap-toc-ex" title="Ha caído en examen">${nex(s)}</i>` : ''}</span><span class="ap-toc-ok">${AP.ICON.ok}</span></a></li>`).join('');
+  const secs = a.secciones.map((s, i) => `<section class="ap-sec" id="ap-${s.id}" data-sec="${s.id}"><h2><span class="ap-n">${i + 1}</span>${s.h}${nex(s) ? `<span class="ap-ex-chip">${nex(s)} en examen</span>` : ''}</h2>${s.b.map(AP.bloque).join('')}${nex(s) ? `<div class="ap-pqs rv"><div class="ap-pqs-h">${AP.ICON.examen}<span>Así lo preguntaron</span></div>${s.ex.map(AP.pregCard).join('')}</div>` : ''}<div class="ap-sec-pie"><button type="button" class="ap-hecho" data-act="hecho">${AP.ICON.ok}<span>Marcar como estudiado</span></button></div></section>`).join('');
   return `<div class="ap" data-clave="${AP.esc(a.corta)}">
   <div class="ap-barra"><div class="ap-barra-in"><span class="ap-barra-t">${AP.esc(a.corta)}</span><span class="ap-prog-t"><b class="ap-prog-n">0</b> de ${a.secciones.length} apartados</span><button type="button" class="ap-repaso" data-act="repaso" aria-pressed="false">${AP.ICON.ojoab}<span>Modo repaso</span></button></div><div class="ap-lectura"><i></i></div></div>
   <header class="ap-cab">
@@ -515,6 +644,7 @@ AP.html = function (a, temaTitulo) {
     <div class="ap-meta">
       <span class="ap-chip">Entra: <b>${AP.esc(a.entra)}</b></span>
       <span class="ap-chip">${AP.ICON.reloj}${a.minutos} min de lectura</span>
+      ${totEx ? `<span class="ap-chip ap-chip-ex">${AP.ICON.examen}${totEx} pregunta${totEx > 1 ? 's' : ''} de examen</span>` : ''}
       ${a.boe ? `<a class="ap-chip ap-link" href="${a.boe}" target="_blank" rel="noopener">${AP.ICON.boe}${/boe\.es/.test(a.boe) ? 'Texto en el BOE' : 'Texto oficial'}</a>` : ''}
     </div>
     <div class="ap-ver">${AP.esc(a.version)}</div>
@@ -554,7 +684,9 @@ AP.enganchar = function (root) {
     const b = e.target.closest('[data-act]');
     if (!b) {
       const k = e.target.closest('.ap-texto b');
-      if (k && ap.classList.contains('repaso')) k.classList.toggle('vis');
+      if (k && ap.classList.contains('repaso')) { k.classList.toggle('vis'); return; }
+      const mk = e.target.closest('mark.ex');
+      if (mk) { const c = root.querySelector('#pq-' + mk.dataset.q); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } }
       return;
     }
     const act = b.dataset.act;
@@ -564,6 +696,16 @@ AP.enganchar = function (root) {
       root.querySelectorAll('.ap-texto b.vis').forEach(x => x.classList.remove('vis'));
     } else if (act === 'hecho') {
       const s = b.closest('.ap-sec'); est[s.dataset.sec] = !est[s.dataset.sec]; guarda(); pinta();
+    } else if (act === 'irpq') {
+      e.stopPropagation();
+      const c = root.querySelector('#pq-' + b.dataset.q);
+      if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+    } else if (act === 'pq') {
+      const c = b.closest('.ap-pq'); if (c.classList.contains('resp')) return;
+      const bien = b.dataset.i === c.dataset.ok;
+      c.classList.add('resp', bien ? 'bien' : 'mal'); b.classList.add('elegida');
+      c.querySelectorAll('.ap-pq-ops button')[+c.dataset.ok].classList.add('correcta');
+      if (AP.alResponder) AP.alResponder(c.dataset.q, bien);
     } else if (act === 'flip') {
       b.classList.toggle('gir');
     } else if (act === 'vf') {
@@ -671,8 +813,8 @@ function vInicio() {
   </section>
   <section class="fila">
     <a class="tarjeta" href="#temario"><span class="ico">${IC.temario}</span><h3>Temario</h3><p>31 temas del BOGC nº 28/2026, con los apuntes de cada norma y tu progreso.</p><span class="etq ok">Disponible</span></a>
-    <a class="tarjeta off" href="#tests"><span class="ico">${IC.tests}</span><h3>Tests por tema</h3><p>Preguntas de exámenes reales, por tema y por norma, con su explicación.</p><span class="etq">Próximamente</span></a>
-    <a class="tarjeta off" href="#tests"><span class="ico">${IC.simulacro}</span><h3>Simulacros</h3><p>Examen completo cronometrado con la puntuación oficial.</p><span class="etq">Próximamente</span></a>
+    <a class="tarjeta" href="#tests"><span class="ico">${IC.tests}</span><h3>Tests por tema</h3><p>${Object.keys(D.preguntas).length} preguntas por tema, con su explicación y el apartado de los apuntes donde está la respuesta.</p><span class="etq ok">Disponible</span></a>
+    <a class="tarjeta" href="#tests"><span class="ico">${IC.simulacro}</span><h3>Simulacros</h3><p>Examen completo cronometrado con la puntuación de la convocatoria: cada error resta un tercio.</p><span class="etq ok">${D.examenes.length} disponible${D.examenes.length === 1 ? '' : 's'}</span></a>
   </section>
   <section class="panel">
     <h2 style="margin:0;font-size:21px">Temas en curso</h2>
@@ -710,7 +852,8 @@ function liNorma(no, t) {
   const st = aps.map(stApunte), h = st.reduce((x, s) => x + s.h, 0), tt = st.reduce((x, s) => x + s.t, 0);
   const titulo = aps.length === 1 ? `<a href="#n-${aps[0].file}">${normaTxt(no)}</a>` : normaTxt(no);
   const partes = aps.length > 1 ? `<div class="partes">${aps.map((a, i) => `<a class="parte ${st[i].fin ? 'hecha' : ''}" href="#n-${a.file}">${st[i].fin ? IC.ok : ''}${a.serie ? a.serie.n + '. ' + esc(a.serie.nombre) : esc(a.corta)}<em>${st[i].h}/${st[i].t}</em></a>`).join('')}</div>` : '';
-  return `<li class="norma"><div class="ttl">${titulo}</div><div class="inf">${t ? `<span>Tema ${t.n}</span>` : ''}<span style="display:flex;gap:5px;align-items:center">${IC.reloj}${min} min</span><span>${h} de ${tt} apartados estudiados</span>${h === tt ? `<span class="etq ok">Completado</span>` : ''}</div>${partes}</li>`;
+  const nx = Object.values(D.preguntas).filter(p => p.ref === no.ref && p.ex).length;
+  return `<li class="norma"><div class="ttl">${titulo}</div><div class="inf">${t ? `<span>Tema ${t.n}</span>` : ''}${nx ? `<span class="etq ex">${nx} en examen</span>` : ''}<span style="display:flex;gap:5px;align-items:center">${IC.reloj}${min} min</span><span>${h} de ${tt} apartados estudiados</span>${h === tt ? `<span class="etq ok">Completado</span>` : ''}</div>${partes}</li>`;
 }
 function vTema(n) {
   const t = D.temas.find(x => x.n === n); if (!t) return vTemario();
@@ -719,6 +862,7 @@ function vTema(n) {
   <div class="miga"><a href="#temario">Temario</a> · Tema ${t.n}</div>
   <h1 class="h1">${esc(t.t)}</h1>
   <p class="sub">${t.normas.length} norma${t.normas.length > 1 ? 's' : ''} · ${s.fin} de ${s.n} apuntes completados · ${s.pc} % de los apartados</p>
+  ${(() => { const q = deTema(t.n), x = q.filter(p => p.ex).length; return q.length ? `<a class="btn btn-s t-tema-btn" href="#test-tema-${t.n}" data-nuevo>${IC.tests}<span>Test del tema<small>${q.length} pregunta${q.length > 1 ? 's' : ''}${x ? ` · ${x} de examen` : ''}</small></span></a>` : ''; })()}
   <ul class="normas">${t.normas.map(no => liNorma(no)).join('')}</ul>
 </div>`;
 }
@@ -730,16 +874,197 @@ function vApunte(file) {
   return `<div class="app-ap"><a class="volver" href="#tema-${a.tema}">${IC.atras}Tema ${a.tema} · ${esc(t.t)}</a><div id="apr">${AP.html(a.obj, t.t)}</div>
   <nav class="pie-ap" aria-label="Siguientes apuntes">${ant ? `<a class="sig" href="#n-${ant.file}"><small>Anteriores</small>${esc(ant.corta)}</a>` : ''}${sig ? `<a class="sig der" href="#n-${sig.file}"><small>Siguientes · Tema ${sig.tema}</small>${esc(sig.corta)}</a>` : ''}</nav></div>`;
 }
+/* --- tests y simulacros --- */
+// Progreso: 'rumbo-oficial:fallos' = {id:{f,ok}} (sale del repaso tras 2 aciertos seguidos);
+// 'rumbo-oficial:examenes' = {exId:[{fecha,a,e,b,nota,seg}]}. Viajan a la cuenta con el resto del progreso.
+const KF = 'rumbo-oficial:fallos', KX = 'rumbo-oficial:examenes';
+const fallos = () => leer(KF) || {};
+function anotar(id, bien) {
+  const f = fallos();
+  if (!bien) f[id] = { f: ((f[id] || {}).f || 0) + 1, ok: 0 };
+  else if (f[id]) { f[id].ok = (f[id].ok || 0) + 1; if (f[id].ok >= 2) delete f[id]; }
+  poner(KF, f);
+}
+const deTema = n => Object.values(D.preguntas).filter(p => p.tema === n);
+const barajar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtNota = x => String(Math.round(x * 100) / 100).replace('.', ',');
+const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const temaNom = n => { const t = D.temas.find(x => x.n === n); return t ? t.t : ''; };
+const etqP = p => AP.etq(p.id) + ' · Tema ' + p.tema;
+function irPendiente() {
+  let ir = null; try { ir = JSON.parse(sessionStorage.getItem('rumbo-ir') || 'null'); sessionStorage.removeItem('rumbo-ir'); } catch (e) { }
+  if (!ir) return;
+  setTimeout(() => {
+    const c = document.getElementById('pq-' + ir.q) || document.getElementById('ap-' + ir.sec); if (!c) return;
+    c.scrollIntoView({ block: 'center' }); c.classList.add('flash');
+  }, 60);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('a[data-nuevo]')) T = null;
+  const a = e.target.closest('a[data-ir]'); if (!a) return;
+  try { sessionStorage.setItem('rumbo-ir', a.dataset.ir); } catch (x) { }
+});
+const enlaceAp = p => p.ap ? `<a class="t-ap" href="#n-${p.ap}" data-ir='${esc(JSON.stringify({ q: p.id, sec: p.sec }))}'>${IC.temario}Ver en los apuntes</a>` : '';
+
 function vTests() {
+  const f = fallos(), nf = Object.keys(f).filter(id => D.preguntas[id]).length, hist = leer(KX) || {};
+  const total = Object.keys(D.preguntas).length;
+  const exams = D.examenes.map(e => {
+    const h = hist[e.id] || [], ult = h[h.length - 1], mej = h.reduce((m, x) => Math.max(m, x.nota), -Infinity);
+    return `<div class="panel t-exam">
+      <div class="t-exam-h"><span class="ico">${IC.simulacro}</span><div><h3>${esc(e.titulo)}</h3><p class="sub">${esc(e.tipo)} · ${esc(e.fecha)}</p></div></div>
+      <div class="t-exam-d"><span><b>${e.ids.length}</b> preguntas</span><span><b>${e.minutos}</b> minutos</span><span><b>A − E/3</b> cada error resta un tercio</span></div>
+      ${h.length ? `<p class="t-exam-r">Último intento: <b>${fmtNota(ult.nota)}</b> de ${e.ids.length} · mejor: <b>${fmtNota(mej)}</b> · ${h.length} intento${h.length > 1 ? 's' : ''}</p>` : ''}
+      <div class="t-exam-b"><a class="btn btn-s" href="#test-ex-${e.id}" data-nuevo>${IC.reloj}<span>Hacer el simulacro<small>Con reloj y nota al final</small></span></a><a class="btn t-btn2" href="#test-pr-${e.id}" data-nuevo>${IC.tests}<span>Practicar sin reloj<small>Corrige cada pregunta al momento</small></span></a></div>
+    </div>`;
+  }).join('');
+  const temas = D.temas.map(t => {
+    const q = deTema(t.n), x = q.filter(p => p.ex).length;
+    return q.length ? `<a class="t-tema" href="#test-tema-${t.n}" data-nuevo><span class="num">${t.n}</span><span><b>${esc(t.t)}</b><small>${q.length} pregunta${q.length > 1 ? 's' : ''}${x ? ` · ${x} de examen` : ''}</small></span></a>`
+      : `<div class="t-tema off"><span class="num">${t.n}</span><span><b>${esc(t.t)}</b><small>Sin preguntas todavía</small></span></div>`;
+  }).join('');
   return `<div class="vista">
-  <h1 class="h1">Tests y simulacros</h1><p class="sub">Esta parte se activará cuando tengamos los exámenes de convocatorias anteriores.</p>
-  <div class="aviso">${IC.aviso}<div>Las preguntas se basarán en exámenes reales, no inventadas. Mientras tanto, cada apunte trae sus propias preguntas de verdadero o falso y ejercicios para comprobar lo aprendido.</div></div>
+  <h1 class="h1">Tests y simulacros</h1>
+  <p class="sub">${total} preguntas. Cada una está colocada en su tema y en el apartado de los apuntes donde está la respuesta.</p>
+  <h2 class="h2s">Simulacros completos</h2>
+  ${exams}
+  <div class="aviso" style="margin-top:14px">${IC.aviso}<div>El simulacro es de una academia, no un examen oficial: sirve para ver el tipo de preguntas. Cuando lleguen los exámenes de convocatorias anteriores se añadirán aquí.</div></div>
+  <h2 class="h2s">Repaso</h2>
   <div class="plan">
-    <div class="tarjeta off"><span class="ico">${IC.tests}</span><h3>Test por tema</h3><p>Preguntas filtradas por tema y por norma, con la explicación y el artículo de referencia.</p><span class="etq">Próximamente</span></div>
-    <div class="tarjeta off"><span class="ico">${IC.simulacro}</span><h3>Simulacro de examen</h3><p>Examen completo con tiempo y la fórmula de puntuación de la convocatoria.</p><span class="etq">Próximamente</span></div>
-    <div class="tarjeta off"><span class="ico">${IC.fallos}</span><h3>Repaso de fallos</h3><p>Vuelve sobre las preguntas que fallaste hasta dominarlas.</p><span class="etq">Próximamente</span></div>
+    <a class="tarjeta${nf ? '' : ' off'}" href="${nf ? '#test-fallos' : '#tests'}" data-nuevo><span class="ico">${IC.fallos}</span><h3>Repaso de fallos</h3><p>${nf ? `${nf} pregunta${nf > 1 ? 's' : ''} que has fallado. Salen del repaso cuando las aciertas dos veces seguidas.` : 'Aquí irán las preguntas que falles, en tests, simulacros o en los apuntes.'}</p><span class="etq${nf ? ' ok' : ''}">${nf ? 'Empezar' : 'Sin fallos'}</span></a>
+    <a class="tarjeta" href="#test-azar" data-nuevo><span class="ico">${IC.tests}</span><h3>20 preguntas al azar</h3><p>Mezcla de todos los temas, corrigiendo al momento.</p><span class="etq ok">Empezar</span></a>
   </div>
+  <h2 class="h2s">Test por tema</h2>
+  <div class="t-temas">${temas}</div>
 </div>`;
+}
+
+/* --- un test en curso --- */
+let T = null;
+function nuevoTest(spec) {
+  let ids = [], titulo = '', modo = 'practica', exId = null, m;
+  if ((m = spec.match(/^(ex|pr)-(.+)$/))) {
+    const e = D.examenes.find(x => x.id === m[2]); if (!e) return null;
+    ids = e.ids.slice(); titulo = e.corto || e.titulo; exId = e.id; modo = m[1] === 'ex' ? 'examen' : 'practica';
+  } else if ((m = spec.match(/^tema-(\d+)$/))) {
+    ids = barajar(deTema(+m[1]).map(p => p.id)); titulo = 'Tema ' + m[1] + ' · ' + temaNom(+m[1]);
+  } else if (spec === 'fallos') {
+    ids = barajar(Object.keys(fallos()).filter(id => D.preguntas[id])); titulo = 'Repaso de fallos';
+  } else if (spec === 'azar') {
+    ids = barajar(Object.keys(D.preguntas)).slice(0, 20); titulo = '20 preguntas al azar';
+  }
+  if (!ids.length) return null;
+  const ex = exId && D.examenes.find(x => x.id === exId);
+  return { spec, modo, titulo, ids, exId, i: 0, resp: {}, fin: false, inicio: Date.now(), limite: modo === 'examen' ? Date.now() + ex.minutos * 60000 : 0, ver: 'fallos', ok2: '' };
+}
+function vTest(spec) {
+  if (!T || T.spec !== spec) T = nuevoTest(spec);
+  if (!T) return `<div class="vista"><div class="miga"><a href="#tests">Tests</a></div><h1 class="h1">No hay preguntas</h1><p class="sub">Este test no tiene preguntas todavía.</p></div>`;
+  return `<div class="vista t-vista" id="tst"></div>`;
+}
+function cuenta() {
+  let a = 0, e = 0, b = 0;
+  T.ids.forEach(id => { const r = T.resp[id]; if (r == null) b++; else if (r === D.preguntas[id].ok) a++; else e++; });
+  return { a, e, b, nota: a - e / 3 };
+}
+function opsHTML(p, r, corregir) {
+  return `<div class="t-ops">${p.ops.map((o, i) => {
+    let c = '';
+    if (corregir) { if (i === p.ok) c = 'correcta'; else if (i === r) c = 'elegida'; }
+    else if (i === r) c = 'marcada';
+    return `<button type="button" class="${c}" data-op="${i}"${corregir ? ' disabled' : ''}><b>${'abcd'[i]})</b><span>${esc(o)}</span></button>`;
+  }).join('')}</div>`;
+}
+function explHTML(p) {
+  return `<div class="t-expl"><p>${p.expl || ''}</p>${p.duda ? `<p class="ap-pq-duda"><b>Ojo con la plantilla:</b> ${p.duda}</p>` : ''}${enlaceAp(p)}</div>`;
+}
+function pintaTest() {
+  const box = $('#tst'); if (!box || !T) return;
+  if (T.fin) { box.innerHTML = vResultado(); return; }
+  const id = T.ids[T.i], p = D.preguntas[id], r = T.resp[id], N = T.ids.length;
+  const examen = T.modo === 'examen', corregida = !examen && r != null;
+  const c = cuenta(), resp = N - c.b;
+  const cab = `<div class="miga"><a href="#tests">Tests</a> · ${esc(T.titulo)}</div>
+    <div class="t-cab"><h1 class="h1 t-h1">${esc(T.titulo)}</h1>
+      ${examen ? `<div class="t-reloj" id="reloj" aria-live="off">${IC.reloj}<span>${mmss((T.limite - Date.now()) / 1000)}</span></div>` : `<div class="t-marc"><span class="b">${c.a} bien</span><span class="m">${c.e} mal</span></div>`}
+    </div>
+    <div class="t-prog"><span>Pregunta <b>${T.i + 1}</b> de ${N}</span><span>${resp} respondida${resp === 1 ? '' : 's'}</span></div>
+    ${barra(Math.round(100 * (T.i + 1) / N))}`;
+  const pal = examen ? `<details class="t-pal"${N <= 40 ? ' open' : ''}><summary>Hoja de respuestas</summary><div class="t-pal-g">${T.ids.map((x, k) => `<button type="button" data-ir-a="${k}" class="${T.resp[x] != null ? 'r' : ''}${k === T.i ? ' on' : ''}">${k + 1}</button>`).join('')}</div></details>` : '';
+  box.innerHTML = `${cab}
+    <div class="panel t-q">
+      <div class="t-tag">${esc(etqP(p))}</div>
+      <p class="t-enun">${esc(p.q)}</p>
+      ${opsHTML(p, r, corregida)}
+      ${corregida ? `<div class="t-fb ${r === p.ok ? 'bien' : 'mal'}">${r === p.ok ? 'Correcta' : 'Incorrecta: la buena es la ' + 'abcd'[p.ok] + ')'}</div>${explHTML(p)}` : ''}
+      ${examen && r != null ? '<p class="t-nota-b">Pulsa otra vez la opción marcada para dejarla en blanco.</p>' : ''}
+    </div>
+    <div class="t-nav">
+      <button type="button" class="btn" data-nav="-1"${T.i ? '' : ' disabled'}>${IC.atras}Anterior</button>
+      ${T.i < N - 1 ? `<button type="button" class="btn btn-s" data-nav="1"${!examen && r == null ? ' disabled' : ''}>Siguiente${IC.flecha}</button>` : ''}
+      ${examen || T.i === N - 1 ? `<button type="button" class="btn ${examen ? 't-entregar' : 'btn-s'}" data-fin="1">${examen ? (T.ok2 === 'fin' ? `¿Entregar con ${c.b} en blanco? Pulsa otra vez` : 'Entregar') : 'Ver resultado'}</button>` : ''}
+    </div>
+    ${pal}`;
+}
+function vResultado() {
+  const c = cuenta(), N = T.ids.length, seg = Math.round(((T.acabado || Date.now()) - T.inicio) / 1000);
+  const porTema = {};
+  T.ids.forEach(id => { const p = D.preguntas[id], r = T.resp[id], o = porTema[p.tema] = porTema[p.tema] || { a: 0, e: 0, b: 0 }; if (r == null) o.b++; else if (r === p.ok) o.a++; else o.e++; });
+  const filas = Object.keys(porTema).map(Number).sort((x, y) => x - y).map(n => { const o = porTema[n]; return `<tr><td><a href="#tema-${n}">${n}. ${esc(temaNom(n))}</a></td><td>${o.a}</td><td>${o.e}</td><td>${o.b}</td></tr>`; }).join('');
+  const lista = T.ids.filter(id => { const r = T.resp[id], ok = D.preguntas[id].ok; return T.ver === 'todas' || (T.ver === 'fallos' ? r != null && r !== ok : r == null); });
+  const rev = lista.map(id => { const p = D.preguntas[id], r = T.resp[id], k = T.ids.indexOf(id) + 1; return `<div class="panel t-rev ${r == null ? 'blanco' : r === p.ok ? 'bien' : 'mal'}"><div class="t-tag">${k}. ${esc(etqP(p))}${r == null ? ' · en blanco' : ''}</div><p class="t-enun">${esc(p.q)}</p>${opsHTML(p, r, true)}${explHTML(p)}</div>`; }).join('') || '<p class="sub">Nada que mostrar aquí.</p>';
+  return `<div class="miga"><a href="#tests">Tests</a> · ${esc(T.titulo)}</div>
+  <h1 class="h1">Resultado</h1>
+  <div class="panel t-res">
+    <div class="t-res-n"><b>${fmtNota(c.nota)}</b><span>puntos de ${N}<br>(aciertos − errores/3)</span></div>
+    <div class="t-res-d"><span class="b"><b>${c.a}</b> aciertos</span><span class="m"><b>${c.e}</b> errores</span><span><b>${c.b}</b> en blanco</span><span><b>${mmss(seg)}</b> de tiempo</span></div>
+    ${T.exId && T.modo === 'examen' ? `<p class="sub" style="margin:12px 0 0">En la convocatoria la prueba de materias profesionales pide un mínimo de <b>40</b> puntos.</p>` : ''}
+  </div>
+  <h2 class="h2s">Por temas</h2>
+  <div class="ap-tabla-w"><table class="ap-tabla t-tabla"><thead><tr><th>Tema</th><th>Bien</th><th>Mal</th><th>Blanco</th></tr></thead><tbody>${filas}</tbody></table></div>
+  <h2 class="h2s">Repasa las preguntas</h2>
+  <div class="t-filtro" role="group">${[['fallos', 'Falladas', c.e], ['blanco', 'En blanco', c.b], ['todas', 'Todas', N]].map(([k, n, x]) => `<button type="button" data-ver="${k}" class="${T.ver === k ? 'on' : ''}">${n} (${x})</button>`).join('')}</div>
+  ${rev}
+  <div class="t-nav"><a class="btn" href="#tests">${IC.atras}Volver a tests</a><button type="button" class="btn btn-s" data-otra="1">Repetir${IC.flecha}</button></div>`;
+}
+function entregar() {
+  T.fin = true; T.acabado = Date.now();
+  const c = cuenta();
+  T.ids.forEach(id => { const r = T.resp[id]; if (r != null && T.modo === 'examen') anotar(id, r === D.preguntas[id].ok); });
+  if (T.exId && T.modo === 'examen') {
+    const h = leer(KX) || {}; (h[T.exId] = h[T.exId] || []).push({ fecha: new Date().toISOString().slice(0, 10), a: c.a, e: c.e, b: c.b, nota: Math.round(c.nota * 100) / 100, seg: Math.round((T.acabado - T.inicio) / 1000) });
+    poner(KX, h);
+  }
+  window.scrollTo(0, 0); pintaTest();
+}
+function montarTest() {
+  const box = $('#tst'); if (!box) return null;
+  pintaTest();
+  const clic = e => {
+    const b = e.target.closest('button'); if (!b || !T) return;
+    const id = T.ids[T.i], p = D.preguntas[id];
+    if (b.dataset.op != null && !T.fin) {
+      const i = +b.dataset.op;
+      if (T.modo === 'examen') { T.resp[id] = T.resp[id] === i ? undefined : i; if (T.resp[id] === undefined) delete T.resp[id]; T.ok2 = ''; }
+      else if (T.resp[id] == null) { T.resp[id] = i; anotar(id, i === p.ok); }
+      pintaTest();
+    } else if (b.dataset.nav) { T.i = Math.min(T.ids.length - 1, Math.max(0, T.i + +b.dataset.nav)); T.ok2 = ''; pintaTest(); window.scrollTo(0, 0); }
+    else if (b.dataset.irA != null) { T.i = +b.dataset.irA; pintaTest(); }
+    else if (b.dataset.fin) {
+      if (T.modo === 'examen' && cuenta().b && T.ok2 !== 'fin') { T.ok2 = 'fin'; pintaTest(); return; }
+      entregar();
+    }
+    else if (b.dataset.ver) { T.ver = b.dataset.ver; pintaTest(); }
+    else if (b.dataset.otra) { T = nuevoTest(T.spec); window.scrollTo(0, 0); pintaTest(); }
+  };
+  box.addEventListener('click', clic);
+  const tic = setInterval(() => {
+    if (!T || T.fin || T.modo !== 'examen') return;
+    const q = (T.limite - Date.now()) / 1000, r = $('#reloj span');
+    if (r) { r.textContent = mmss(q); $('#reloj').classList.toggle('poco', q < 600); }
+    if (q <= 0) entregar();
+  }, 1000);
+  return () => { clearInterval(tic); box.removeEventListener('click', clic); };
 }
 function vExamen() {
   return `<div class="vista">
@@ -776,16 +1101,18 @@ function ruta() {
   else if (/^tema-\d+$/.test(h)) { html = vTema(+h.slice(5)); sec = 'temario'; }
   else if (h.startsWith('n-')) { html = vApunte(h.slice(2)) || vTemario(); sec = 'temario'; }
   else if (h === 'tests') { html = vTests(); sec = 'tests'; }
+  else if (h.startsWith('test-')) { html = vTest(h.slice(5)); sec = 'tests'; }
   else if (h === 'examen') { html = vExamen(); sec = 'examen'; }
   else if (h === 'cuenta') { html = vCuenta(); sec = 'cuenta'; }
   else if (h === 'invitados') { vInvitados().then(x => { $('#main').innerHTML = x; }); html = '<div class="carga">…</div>'; sec = 'invitados'; }
-  else if (h.startsWith('ap-')) return; // anclas internas de los apuntes
+  else if (h.startsWith('ap-') || h.startsWith('pq-')) return; // anclas internas de los apuntes
   else html = vInicio();
   const main = $('#main'), nuevo = document.createElement('main');
   nuevo.id = 'main'; nuevo.innerHTML = html; main.replaceWith(nuevo);
   document.querySelectorAll('[data-sec]').forEach(a => a.classList.toggle('on', a.dataset.sec === sec));
   window.scrollTo(0, 0);
-  const apr = $('#apr'); if (apr) soltar = AP.enganchar(apr);
+  const apr = $('#apr'); if (apr) { soltar = AP.enganchar(apr); irPendiente(); }
+  if ($('#tst')) soltar = montarTest();
   const q = $('#q'); if (q) q.addEventListener('input', () => buscar(q.value));
   document.title = h.startsWith('n-') && D.ap[h.slice(2)] ? 'Rumbo a Oficial · ' + D.ap[h.slice(2)].corta : 'Rumbo a Oficial';
 }
@@ -913,6 +1240,8 @@ async function arrancar(session, comprobando) {
   await bajarProgreso();
   D = data.datos; D.ap = {}; D.orden = [];
   D.apuntes.forEach(a => { D.ap[a.file] = a; D.orden.push(a.file); });
+  D.preguntas = D.preguntas || {}; D.examenes = D.examenes || [];
+  AP.PREG = D.preguntas; AP.EXAM = {}; D.examenes.forEach(e => (AP.EXAM[e.id] = e)); AP.alResponder = anotar;
   document.querySelectorAll('.nav,.tabs').forEach(x => x.hidden = false);
   $('#salir').hidden = false;
   ruta();
